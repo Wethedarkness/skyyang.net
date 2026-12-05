@@ -249,6 +249,36 @@ main.content.page {
   margin-top: 1.5rem;
 }
 
+/* ---------- papers ---------- */
+
+.paper-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.paper-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg4) 20%, transparent);
+}
+
+.paper-list .paper-title {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.paper-list .paper-meta,
+.paper-list .paper-links {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--fg4);
+  margin-top: 0.35rem;
+}
+
+.paper-list .paper-links a {
+  margin-right: 1rem;
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
