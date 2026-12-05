@@ -251,13 +251,13 @@ main.content.page {
 
 /* ---------- papers ---------- */
 
-.paper-list {
+.content .paper-list {
   list-style: none;
   margin: 1.5rem 0 0;
   padding: 0;
 }
 
-.paper-list li {
+.content .paper-list li {
   padding: 1rem 0;
   border-bottom: 1px solid color-mix(in srgb, var(--fg4) 20%, transparent);
 }
