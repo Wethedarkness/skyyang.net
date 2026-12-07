@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hyphens]{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sky Yang},pdftitle={Russia's 1993 Crisis in Polity IV}}
+
+\title{\textbf{Regime Type: Russia's 1993 Crisis in Polity IV}}
+\author{Sky Yang\\[2pt]\small School of Global Policy and Strategy, UC San Diego}
+\date{\small Policy memo, 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This memo asks how well the Polity IV dataset captured Russia's constitutional crisis of 1993, when President Yeltsin dissolved the Supreme Soviet, forces loyal to him shelled the parliament building, and a December referendum approved a constitution that enlarged the presidency. Russia's Polity2 score fell from +5 in 1992 to +3 in 1993, driven by a drop in Executive Constraints, but the change fell short of the manual's threshold for a regime transition. The memo argues that classifying Russia as an anocracy is reasonable, but that a two point decline understates a self-coup, that the special codes for suspended constitutional order were not applied, and that annual coding flattens short, violent shocks. It recommends pairing Polity with qualitative context or finer grained indices when studying abrupt constitutional ruptures.
+\end{abstract}
+
+The Polity IV dataset is a standard instrument for classifying political regimes. It places every state on a 21-point scale that runs from -10, full autocracy, to +10, full democracy, by coding executive recruitment, executive constraints, and political participation.\footnote{Monty G. Marshall and Keith Jaggers, \emph{Polity IV Project: Political Regime Characteristics and Transitions, 1800–2018 – Dataset Users’ Manual} (Center for Systemic Peace, 2018), 14.} The scale’s middle ground allows for anocracies, the hybrid systems that combine democratic and autocratic traits.\footnote{Ibid., 17.} Such flexibility has made Polity indispensable, but it also means that coding choices can be controversial. Meng and Little show that expert judgment sometimes produces scores that fail a basic face validity test.\footnote{Tianguang Meng and Andrew T. Little, “Measuring Democratic Backsliding,” \emph{British Journal of Political Science} 53, no. 4 (2023): 1446.} This memo revisits one of the most dramatic episodes of democratic erosion in the post Soviet space, the Russian constitutional crisis of 1993, to see how well Polity captured the event.
+
+In September 1993 President Boris Yeltsin dissolved the elected Supreme Soviet. Legislators refused, declared Vice President Rutskoi acting president, and barricaded themselves inside the White House. Tanks and paratroopers loyal to Yeltsin shelled the building on four October. Estimates put the death toll above one hundred fifty.\footnote{Polity IV Country Report: Russia, Center for Systemic Peace (2018), 3.} A referendum in December approved a new constitution that enlarged the presidency and weakened parliament.\footnote{Ibid.} Under the new rules the president could govern by decree, dismiss the lower chamber, and appoint the cabinet with minimal legislative oversight.\footnote{Ibid}
+
+Polity’s annual coding registers part of this rupture. Russia’s Polity2 score fell from positive five in 1992 to positive three in 1993, a two point decline that leaves the country in anocracy territory.\footnote{Polity IV Dataset, “Russia, 1993,” polity2 = 3.} The component telling the core story is Executive Constraints. It drops to four, which Polity defines as moderate limits on executive power.\footnote{Marshall and Jaggers, \emph{Users’ Manual}, 22.} Competitive elections for the presidency still existed, so Executive Recruitment remains coded seven.\footnote{Ibid.}
+
+Yet Polity does not treat 1993 as a “major regime transition”. The manual states that a democratic transition requires an increase of at least six points in the net Polity score within three years, while an autocratic transition would mirror that change in the opposite direction.\footnote{Ibid., 31.} Because Russia’s score moved only two points, the change didn’t trigger the transition flag. REGTRANS stays at zero and the DURABLE clock, which records years since the last regime change, resets to one rather than zero.\footnote{Polity IV Dataset, “Russia, 1993,” democ = 4, autoc = 1; durability = 1, regtrans = 0.} In Polity terms, the crisis marked backsliding but not collapse.\footnote{Ibid.}
+
+On substance, the classification of Russia as an anocracy is reasonable. Research by Cederman, Hug and Krebs shows that mixed regimes are more prone to violence than stable democracies or autocracies, and the Moscow firefight confirms that pattern.\footnote{Lars-Erik Cederman, Simon Hug, and Lutz Krebs, “Democratization and Civil War,” \emph{Journal of Peace Research} 47, no. 4 (2010): 379.} Russia never received a Polity score above positive five during the 1990s, which matches prevalent expert judgments at the time. Polity therefore flags a fragile democracy that slid further toward authoritarianism.
+
+A closer look, however, raises doubts about whether a two point dip is enough to convey the magnitude of an event that ended with artillery aimed at legislators. The manual’s special codes for interregnum negative seventy seven or interruption negative sixty six signal situations where normal constitutional order is suspended.\footnote{Marshall and Jaggers, \emph{Users’ Manual}, 28.} Neither was applied. Meng and Little’s critique of dramatic swings elsewhere underscores the inconsistency. The United States fell from ten to five between 2016 and 2020, an adjustment they call a face validity failure.\footnote{Meng and Little, “Measuring Democratic Backsliding,” 1444.} If Polity can halve the score of a consolidated democracy over contentious elections, it seems conservative to drop Russia only two points after a self-coup.
+
+Polity’s yearly coding also flattens time. It records just one set of numbers for 1993, masking the fact that for several weeks the state lacked any legislative branch and soldiers patrolled the streets. Later multidimensional projects such as V-Dem could register a temporary suspension of parliament, press restrictions, and use of force as distinct indicators. The simplicity that makes Polity durable for long runs also limits sensitivity to short, violent shocks.
+
+Even so, the 1993 entry foreshadows the trajectory that followed. Russia never regained the earlier peak score and slowly drifted lower under Vladimir Putin. Nuclear status did not shield its institutions; Sechser and Fuhrmann found that nuclear weapons deter external enemies but do little for domestic coercion.\footnote{Todd Sechser and Matthew Fuhrmann, “Crisis Bargaining and Nuclear Blackmail,” \emph{International Organization} 67, no. 1 (2013): 187.} Institutional design and political culture, not strategic arsenals, determined the outcome.
+
+In brief, Polity IV did record Russia’s democratic backsliding in 1993, but its rules rendered the change incremental rather than transformational. Scholars using the dataset should pair it with qualitative context or finer grained indices when studying abrupt constitutional ruptures. Numbers alone cannot capture tanks firing on a parliament.
+
+\end{document}

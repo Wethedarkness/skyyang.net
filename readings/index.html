@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Readings: Physical AI Safety and Global Equity · Sky Yang</title>
+  <meta name="description" content="Readings on physical AI safety and global equity">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#1a1a1a; --muted:#555; --faint:#969696; --line:rgba(0,0,0,.09); }
+    * { box-sizing:border-box; }
+    html { background:#fff; color:var(--ink); font-family:"TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; line-height:1.5; -webkit-text-size-adjust:100%; color-scheme:light; }
+    body { margin:0; font-size:17px; -webkit-font-smoothing:antialiased; }
+    main { max-width:40rem; margin:6rem auto 4rem; padding:0 1.5rem; }
+    .title { text-align:center; margin-bottom:2.2rem; }
+    .title h1 { font-size:1.45rem; font-weight:700; margin:0 0 .9rem; line-height:1.3; }
+    .title .author { font-size:1.1rem; margin:0 0 .25rem; }
+    .title .date { font-size:.88rem; margin:0; }
+    .title .files { font-size:.88rem; margin:.7rem 0 0; color:var(--muted); }
+    p.lead { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    h2 { font-size:1.15rem; font-weight:700; margin:2.2rem 0 .8rem; }
+    h2 .n { display:inline-block; min-width:1.6rem; }
+    .ref { margin:0 0 1rem; }
+    .ref a.t { color:inherit; }
+    .ref .by { font-size:.9rem; display:block; }
+    a { color:inherit; text-decoration:underline; text-decoration-color:rgba(0,0,0,.28); text-underline-offset:2px; text-decoration-thickness:1px; -webkit-tap-highlight-color:transparent; }
+    @media (hover:hover){ a:hover{ text-decoration-color:rgba(0,0,0,.7); } }
+    footer { max-width:40rem; margin:0 auto 3rem; padding:0 1.5rem; color:var(--faint); font-size:.85rem; text-align:center; }
+    .tree { position:fixed; top:1rem; left:1rem; width:14.5rem; padding:.55rem .7rem .6rem; border:1px solid var(--line); border-radius:5px; font-size:.875rem; line-height:1.55; color:var(--muted); z-index:10; }
+    .tree a { display:block; color:var(--muted); text-decoration:none; }
+    .tree a.on { color:var(--ink); }
+    @media (hover:hover){ .tree a:hover { color:var(--ink); } }
+    .tree .label { display:block; color:var(--faint); }
+    .tree .kids { margin-left:.3rem; padding-left:.8rem; border-left:1px solid var(--line); }
+    @media (max-width:1100px){
+      .tree { position:static; width:auto; max-width:40rem; margin:1rem auto 0; border:0; padding:0 1.5rem; display:flex; flex-wrap:wrap; gap:.15rem .9rem; }
+      .tree .kids { display:contents; }
+      .tree .label { display:none; }
+      main { margin-top:3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="tree" aria-label="Site">
+    <a href="/">home</a>
+    <div class="kids">
+      <a href="/research/">curiosities</a>
+      <a class="on" aria-current="page" href="/readings/">readings</a>
+      <a href="/news/">news</a>
+      <a target="_blank" rel="noopener" href="/resume/Sky_Yang_Resume.pdf">resume</a>
+      <a href="/childhood/">childhood</a>
+    </div>
+    <span class="label">elsewhere</span>
+    <div class="kids">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/skyyang/">linkedin</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://x.com/skygodkingdom">twitter</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/skygodkingdom">instagram</a>
+    </div>
+  </nav>
+  <main>
+    <div class="title">
+      <h1>Readings: Physical AI Safety and Global Equity</h1>
+      <p class="author">Sky Yang</p>
+      <p class="date">December 2026</p>
+      <p class="files">(<a href="/readings/readings.pdf">PDF</a>, <a href="/readings/readings.tex">LaTeX</a>)</p>
+    </div>
+    <p class="lead">Some readings I&#x27;ve done, many of them from my classes at UC San Diego, and papers I know of on the two things I think about most in AI safety: what happens when models control robots and weapons in the physical world, and who gains or loses as AI does more of the work.</p>
+
+    <h2 id="physical"><span class="n">1</span>Physical AI safety</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2410.24164">π<sub>0</sub>: A Vision-Language-Action Flow Model for General Robot Control</a><span class="by">Kevin Black, Noah Brown, Danny Driess, et al. (Physical Intelligence)<br>RSS 2025</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.16054">π<sub>0.5</sub>: A Vision-Language-Action Model with Open-World Generalization</a><span class="by">Physical Intelligence, Kevin Black, Noah Brown, et al.<br>arXiv, April 2025</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2410.13691">Jailbreaking LLM-Controlled Robots</a><span class="by">Alexander Robey, Zachary Ravichandran, Vijay Kumar, Hamed Hassani and George J. Pappas<br>arXiv, October 2024</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2407.20242">BadRobot: Jailbreaking Embodied LLM Agents in the Physical World</a><span class="by">Hangtao Zhang, Chenyu Zhu, Xianlong Wang, et al.<br>ICLR 2025</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2605.19328">RoboJailBench: Benchmarking Adversarial Attacks and Defenses in Embodied Robotic Agents</a><span class="by">Doguhuan Yeke, Yanming Zhou, Leo Y. Lin, Hongyu Cai, Antonio Bianchi and Z. Berkay Celik<br>arXiv, May 2026</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.06122">Benchmarking Jailbreak Guardrails for Embodied Agents</a><span class="by">Xunguang Wang, Qingyue Wang, Yuguang Zhou, Zongjie Li, Wenxuan Wang and Shuai Wang<br>arXiv, October 2026</span></p>
+
+    <h2 id="security"><span class="n">2</span>Technology, war and deterrence</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1017/S0020818300033324">Rationalist Explanations for War</a><span class="by">James D. Fearon<br>International Organization 49(3), 1995. Read in POLI 143, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.2307/2539273">Why Do States Build Nuclear Weapons? Three Models in Search of a Bomb</a><span class="by">Scott D. Sagan<br>International Security 21(3), 1996. Read in POLI 142D, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1162/002081899550959">The Nuclear Taboo: The United States and the Normative Basis of Nuclear Non-Use</a><span class="by">Nina Tannenwald<br>International Organization 53(3), 1999. Read in POLI 142D, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1177/0002716206290260">Terrorist Nuclear Weapon Construction: How Difficult?</a><span class="by">Matthew Bunn and Anthony Wier<br>The Annals of the American Academy of Political and Social Science 607, 2006. Read in POLI 142D, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1162/isec_a_00136">The Myth of Cyberwar: Bringing War in Cyberspace Back Down to Earth</a><span class="by">Erik Gartzke<br>International Security 38(2), 2013. Read in POLI 142D, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1093/cybsec/tyw017">Thermonuclear Cyberwar</a><span class="by">Erik Gartzke and Jon R. Lindsay<br>Journal of Cybersecurity 3(1), 2017. Read in POLI 142D and POLI 143, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://www.rand.org/pubs/external_publications/EP51077.html">Cyberspace Is Not a Warfighting Domain</a><span class="by">Martin C. Libicki<br>I/S: A Journal of Law and Policy for the Information Society 8(2), 2012. Read in POLI 143, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1177/0022002721995894">Spying from Space: Reconnaissance Satellites and Interstate Disputes</a><span class="by">Bryan R. Early and Erik Gartzke<br>Journal of Conflict Resolution 65(9), 2021. Read in POLI 143, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1177/00220027231166345">The Shadow of Deterrence: Why Capable Actors Engage in Contests Short of War</a><span class="by">J. Andrés Gannon, Erik Gartzke, Jon R. Lindsay and Peter Schram<br>Journal of Conflict Resolution 68(2-3), 2024. Read as a working paper in POLI 143, UC San Diego</span></p>
+
+    <h2 id="equity"><span class="n">3</span>Global equity</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1942v01/d160">Proposals for an International Clearing Union</a><span class="by">John Maynard Keynes<br>British Treasury proposal, 1942 (the bancor plan), via Foreign Relations of the United States</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1257/jep.25.3.83">Economics and Emigration: Trillion-Dollar Bills on the Sidewalk?</a><span class="by">Michael A. Clemens<br>Journal of Economic Perspectives 25(3), 2011. Read in GPCO 412 (Globalization), UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1162/rest_a_00776">The Place Premium: Bounding the Price Equivalent of Migration Barriers</a><span class="by">Michael A. Clemens, Claudio E. Montenegro and Lant Pritchett<br>Review of Economics and Statistics 101(2), 2019. Read in GPCO 412 (Globalization), UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1257/app.20220258">Returns to International Migration: Evidence from a Bangladesh-Malaysia Visa Lottery</a><span class="by">Ahmed Mushfiq Mobarak, Iffath Sharif and Maheshwor Shrestha<br>American Economic Journal: Applied Economics 15(4), 2023. Read in GPCO 412 (Globalization), UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.3386/w31115">Is the Global Economy Deglobalizing? And If So, Why? And What Is Next?</a><span class="by">Pinelopi Goldberg and Tristan Reed<br>NBER Working Paper 31115, 2023. Read in GPCO 412 (Globalization), UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://doi.org/10.1162/isec_a_00351">Weaponized Interdependence: How Global Economic Networks Shape State Coercion</a><span class="by">Henry Farrell and Abraham L. Newman<br>International Security 44(1), 2019. Read in GPCO 412 (Globalization), UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://www.nytimes.com/2024/01/02/opinion/ai-police-regulation.html">How the Federal Government Can Rein In A.I. in Law Enforcement</a><span class="by">Joy Buolamwini and Barry Friedman<br>The New York Times, January 2024. Read in ECON 138, UC San Diego</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2501.16946">Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development</a><span class="by">Jan Kulveit, Raymond Douglas, Nora Ammann, Deger Turan, David Krueger and David Duvenaud<br>arXiv, January 2025</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://www.darioamodei.com/essay/machines-of-loving-grace">Machines of Loving Grace</a><span class="by">Dario Amodei<br>Essay, October 2024 (see the section on economic development and poverty)</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://www.forbes.com/councils/forbestechcouncil/2026/10/21/the-closed-loop-production-web-what-changes-when-agents-answer-agents/">The Closed-Loop Production Web: What Changes When Agents Answer Agents</a><span class="by">Neo Lee<br>Forbes, October 2026</span></p>
+
+    <h2 id="policy"><span class="n">4</span>Policy</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53">California SB 53: Transparency in Frontier Artificial Intelligence Act</a><span class="by">Sen. Scott Wiener<br>Signed September 2025</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB813">California SB 813: Independent verification organizations for AI</a><span class="by">Chapter 179, Statutes of 2026</span></p>
+  </main>
+  <footer>&copy; 2026 Sky Yang</footer>
+</body>
+</html>

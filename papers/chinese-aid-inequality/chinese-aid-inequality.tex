@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{float}
+\setlist{itemsep=0.25em,topsep=0.4em}
+\usepackage[hyphens]{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdfauthor={Sky Yang},pdftitle={Economic Inequality, Corruption and Chinese Aid Allocation}}
+\begin{document}
+
+\title{\textbf{Does Economic Inequality Predict Chinese Aid?}}
+\author{Sky Yang\\[2pt]\small School of Global Policy and Strategy, UC San Diego}
+\date{\small Working paper, 2025}
+\maketitle
+
+\begin{abstract}
+\noindent Does higher economic inequality predict how much Chinese aid a country receives, and does the relationship differ across sectors or depend on governance factors such as corruption? We merge AidData's Chinese aid data with cross-country indicators from Our World in Data into a cross-sectional dataset of 146 countries, relating 2013--2018 averages of the Gini index, corruption perception, political regime, extreme poverty, GDP per capita and democracy to log Chinese aid received in 2019--2021. We estimate seven progressively specified OLS models with robust (HC1) standard errors, an interaction between inequality and a liberal democracy indicator, and sector-specific regressions. The Gini coefficient is negative but not statistically significant in any of the seven models, and neither inequality nor corruption predicts total aid once aid received in 2013--2018 is included; that baseline aid is the strongest predictor, and the final model reaches an adjusted $R^2$ of 0.244. The inequality and liberal democracy interaction is also not significant. By sector, corruption has a weak or negative association with aid to health and education, and a positive, often significant association with aid to transport, industry, mining and construction, consistent with aid flowing toward lower-accountability sectors in more corrupt settings. Unobserved geopolitical factors may bias these estimates.
+\end{abstract}
+
+\section{Introduction}
+Chinese aid has increasingly become a central tool for global influence, with Beijing strategically deploying financial resources to expand geopolitical leverage. Amidst widespread debates on donor motives, the key concern is whether Chinese aid allocation decisions prioritize recipient countries' developmental needs or serve political and strategic interests. Specifically, policymakers fear that in highly corrupt countries, China might preferentially direct aid towards less transparency-demanding sectors like infrastructure and energy, rather than sectors like health and education, which typically require stringent accountability measures. Yet, in this analysis, our central question focuses on another potential driver: \textbf{economic inequality.}
+
+\paragraph*{Central Research Question:}
+\emph{"Does higher economic inequality (Gini) predict how much Chinese aid a country receives, and does this effect differ across sectors or depend on other governance factors like corruption?"}
+
+Understanding these allocation patterns is important because strategic aid flows can undermine governance, transparency, and development outcomes in recipient nations. Sectors lacking robust oversight may hamper institutional reforms in countries already vulnerable to corruption. Insights from this analysis can inform donor policies and recipient-country reforms aimed at improving developmental impact.
+
+The paper starts with \textbf{Figure 1} (below) provides initial visual context, illustrating the relationship between economic inequality (Gini index) and the allocation of Chinese aid, measured in USD million.
+
+\section{Theory and Hypotheses}
+Foreign aid has long been a vital tool for development, yet its effectiveness remains disputed. Where some argue it alleviates poverty and fosters growth, while others contend it fuels dependency and corruption. China particularly has altered the global aid landscape through initiatives like the Belt and Road Initiative, in which they favor large-scale infrastructure and fewer political conditions than traditional Western donors. This is the primary question behind Chinese aid, what does it come with? Do factors such as economic inequality (Gini) or poverty levels primarily explain which countries receive aid? Or are strategic interests like resource access and weak governance more decisive? My analysis draws on the project guidelines to explore how cross-country factors (including Gini, corruption, and regime type) shape China’s aid allocation decisions. So we can see whether Beijing’s development finance is guided more by recipient needs or by strategic calculation.
+
+\subsection{Hypotheses}
+\textbf{H1} (Inequality \& Total Aid): Countries with higher economic inequality receive more Chinese aid overall (which is a partial “need-based” or at least “inequality-sensitive” rationale).
+
+\textbf{H2} (Corruption \& Sector Allocation): In more corrupt settings, Chinese aid is disproportionately allocated to politically strategic or “low-accountability” sectors (like infrastructure), rather than to transparency-intensive sectors (such as health or education).
+
+\section{Data and Methodology}
+\subsection{Data Sources \& Merge}
+\emph{Our World in Data (2013–2023):} Gini index, corruption perception, political regime, poverty, GDP per capita, democracy index averaged over 2013–2018.
+
+\emph{Chinese Aid Data (2000–2021):} Baseline (2013–2018) vs. outcome (2019–2021) aggregated at the country level in million USD.
+
+Datasets are joined by “entity” (country), forming a cross-sectional dataset. The final dataset includes 146 countries and 20,702 observations across country-year (or country-sector) records.
+
+\subsection{Variable Construction}
+\begin{itemize}
+\item Total aid (2019–2021) is log-transformed as:
+\begin{itemize}
+\item $\texttt{log\_aid\_all\_sector} = \log(1 + \texttt{aid\_all\_sector})$
+\end{itemize}
+\item Key Explanatory Variables:
+\begin{itemize}
+\item Economic Inequality: Average Gini index (\emph{economic.inequality.gini.index\_avg}) from 2013–2018.
+\item Corruption: Measured as the average corruption perception score (\emph{ti.corruption.perception.index\_avg}).
+\item Political Regime: \emph{political.regime\_avg}.
+\item Poverty Rate: \emph{share.of.population.in.extreme.poverty\_avg}.
+\item GDP per Capita: \emph{gdp.per.capita.worldbank\_avg}.
+\item Democracy Index: \emph{democracy.index.eiu\_avg}.
+\item Baseline Aid: Average Chinese aid received during 2013–2018 (\emph{aid\_all\_sector\_baseline}).
+\item Additional Variable: To explore potential moderating effects, we create a binary indicator for liberal democracy (coded 1 if \emph{political.regime\_avg} equals 3, and 0 otherwise).
+\end{itemize}
+\end{itemize}
+\subsection{Empirical Strategy}
+A series of OLS models with robust (HC1) standard errors (Models M1–M7) are estimated.
+
+\begin{itemize}
+\item M1: Bivariate model (inequality only)
+\item M2–M6: Progressive inclusion of controls
+\item M7: Final model including baseline aid
+\end{itemize}
+Interaction models test whether the relationship between economic inequality and aid allocation differs by regime type. Sector-specific regressions are run for subsectors like health, education, transport, industry, etc.
+
+\subsection{Graphical Diagnostics}
+Diagnostic plots assess key regression assumptions:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{fig-41-image1.png}
+\caption*{\textbf{Figure 2:} Residuals vs.\ Fitted Values}
+\end{figure}
+
+\begin{center}\fbox{\parbox{0.6\linewidth}{\centering\small\textbf{Figure 3:} Q--Q Plot of Residuals\\[0.3em]\emph{[Q--Q plot image missing from the original file]}}}\end{center}
+
+Residual vs. Fitted and Q–Q plots confirm no major violations of Gauss-Markov assumptions.
+
+\section{Results}
+\subsection{Descriptive Analysis}
+The merged dataset comprises 20,702 observations across 146 countries. Key variables show substantial cross-country variation such as Gini index, corruption scores, baseline aid levels.
+
+\subsection{Bivariate Relationships}
+We can see the overall data trends via a scatter plot of economic inequality versus Chinese aid allocation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{fig-51-image3.png}
+\caption*{\textbf{Figure 1:} Chinese Aid vs.\ Economic Inequality}
+\end{figure}
+
+This figure shows the relationship between the average Gini index (measured over 2013–2018) and total Chinese aid (in million USD, averaged over 2019–2021). While our primary focus is on how inequality shapes aggregate aid flows, this plot illustrates how overall inequality correlates with Chinese aid allocation patterns.
+
+\subsection{Regression Analysis: Overall Model}
+To assess the determinants of Chinese aid allocation, we conducted a series of progressively specified regression models (Models M1–M7).
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table 1:} Overall Regression Results (Models M1--M7)}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & M1 & M2 & M3 & M4 & M5 & M6 & M7 \\
+\midrule
+(Intercept) & 4.048$^{***}$ & 4.772$^{***}$ & 4.306$^{***}$ & 4.299$^{***}$ & 4.441$^{***}$ & 4.560$^{***}$ & 3.334$^{***}$ \\
+ & (0.950) & (1.030) & (1.042) & (1.053) & (1.016) & (1.017) & (0.883) \\[2pt]
+Gini index (avg.) & $-$2.582 & $-$2.128 & $-$1.367 & $-$1.142 & $-$1.810 & $-$2.467 & $-$2.960 \\
+ & (2.264) & (2.120) & (2.138) & (2.500) & (2.399) & (2.518) & (2.198) \\[2pt]
+Corruption perception index &  & $-$0.023 & $-$0.003 & $-$0.004 & $-$0.026 & $-$0.021 & 0.011 \\
+ &  & (0.014) & (0.022) & (0.021) & (0.022) & (0.024) & (0.021) \\[2pt]
+Political regime &  &  & $-$0.341 & $-$0.343 & $-$0.322 & $-$0.346 & $-$0.308 \\
+ &  &  & (0.381) & (0.387) & (0.365) & (0.427) & (0.407) \\[2pt]
+Extreme poverty share &  &  &  & $-$0.002 & 0.015 & 0.015 & 0.013 \\
+ &  &  &  & (0.010) & (0.014) & (0.014) & (0.012) \\[2pt]
+GDP per capita &  &  &  &  & 0.000$^{*}$ & 0.000$^{**}$ & 0.000 \\
+ &  &  &  &  & (0.000) & (0.000) & (0.000) \\[2pt]
+Democracy index (EIU) &  &  &  &  &  & $-$0.007 & 0.037 \\
+ &  &  &  &  &  & (0.158) & (0.133) \\[2pt]
+Baseline aid (2013--2018) &  &  &  &  &  &  & 0.005$^{***}$ \\
+ &  &  &  &  &  &  & (0.001) \\[2pt]
+\midrule
+Observations & 96 & 92 & 90 & 90 & 88 & 85 & 85 \\
+$R^2$ & 0.013 & 0.044 & 0.034 & 0.035 & 0.092 & 0.105 & 0.307 \\
+Adjusted $R^2$ & 0.002 & 0.023 & 0.001 & $-$0.011 & 0.037 & 0.036 & 0.244 \\
+AIC & 370.2 & 350.8 & 343.1 & 345.1 & 335.4 & 322.7 & 302.9 \\
+BIC & 377.9 & 360.9 & 355.6 & 360.1 & 352.7 & 342.2 & 324.9 \\
+RMSE & 1.61 & 1.56 & 1.54 & 1.54 & 1.50 & 1.47 & 1.29 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize\raggedright \emph{Note:} Dependent variable is $\log(1+\text{Chinese aid, 2019--2021})$. OLS with robust (HC1) standard errors in parentheses. Explanatory variables are 2013--2018 averages. $^{+}p<0.1$, $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.\par}
+\end{table}
+
+\begin{itemize}
+\item Economic Inequality: The Gini index shows a negative coefficient across models but is statistically insignificant in the final specification.
+\item Corruption (CPI): The coefficient is small and statistically insignificant, indicating corruption alone is not a strong predictor.
+\item Political Regime: Negative, but statistically insignificant, suggesting regime type by itself has limited predictive power.
+\item Extreme Poverty: Minor and insignificant variation across models.
+\item GDP per Capita: Positive and statistically significant in M5 and M6 but loses significance in M7.
+\item Democracy Index: Negative and statistically insignificant.
+\item Baseline Aid: Strongly positive and highly significant (p \textless{} 0.001) in M7. In M7, a one-unit increase in baseline aid increases log(aid) by 0.00479. Adjusted R² improves from 0.028 in M1 to 0.244 in M7, reducing RMSE from 1.56 to 1.29.
+\end{itemize}
+\subsection{Regression Analysis: Interaction Model}
+To explore whether the effect of inequality varies by regime type, we introduced an interaction between the Gini index and a liberal democracy indicator. This allows us to test if governance structure moderates the influence of inequality on aid allocation.
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table 2:} Interaction Regression Results}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \shortstack{M1\\\footnotesize(Gini $\times$\\\footnotesize lib.\ dem.)} & \shortstack{M2\\\footnotesize(+ corr-\\\footnotesize uption)} & \shortstack{M3\\\footnotesize(+ pol.\\\footnotesize regime)} & \shortstack{M4\\\footnotesize(+ extreme\\\footnotesize poverty)} & \shortstack{M5\\\footnotesize(+ GDP\\\footnotesize per cap.)} & \shortstack{M6\\\footnotesize(+ demo-\\\footnotesize cracy)} & \shortstack{M7\\\footnotesize(+ baseline\\\footnotesize aid)} \\
+\midrule
+(Intercept) & 3.683$^{***}$ & 4.077$^{***}$ & 4.082$^{***}$ & 4.075$^{***}$ & 4.185$^{***}$ & 4.030$^{**}$ & 2.859$^{**}$ \\
+ & (0.959) & (1.150) & (1.144) & (1.155) & (1.154) & (1.184) & (0.998) \\[2pt]
+Gini index (avg.) & $-$1.270 & $-$1.215 & $-$0.953 & $-$0.696 & $-$1.582 & $-$2.101 & $-$2.536 \\
+ & (2.264) & (2.200) & (2.190) & (2.559) & (2.484) & (2.698) & (2.340) \\[2pt]
+Liberal democracy & 4.389 & 4.968 & 5.070 & 5.128 & 2.014 & 0.272 & 1.362 \\
+ & (5.739) & (5.608) & (5.784) & (5.780) & (5.229) & (5.270) & (4.624) \\[2pt]
+Gini $\times$ liberal democracy & $-$11.361 & $-$11.954 & $-$11.755 & $-$11.870 & $-$5.429 & $-$2.980 & $-$5.050 \\
+ & (11.813) & (11.484) & (11.848) & (11.835) & (10.798) & (10.973) & (9.528) \\[2pt]
+Corruption perception index &  & $-$0.011 & $-$0.002 & $-$0.003 & $-$0.023 & $-$0.007 & 0.022 \\
+ &  & (0.018) & (0.024) & (0.023) & (0.023) & (0.026) & (0.023) \\[2pt]
+Political regime &  &  & $-$0.314 & $-$0.316 & $-$0.279 & $-$0.169 & $-$0.155 \\
+ &  &  & (0.391) & (0.397) & (0.385) & (0.472) & (0.457) \\[2pt]
+Extreme poverty share &  &  &  & $-$0.002 & 0.014 & 0.015 & 0.012 \\
+ &  &  &  & (0.010) & (0.014) & (0.015) & (0.012) \\[2pt]
+GDP per capita &  &  &  &  & 0.000$^{*}$ & 0.000$^{**}$ & 0.000 \\
+ &  &  &  &  & (0.000) & (0.000) & (0.000) \\[2pt]
+Democracy index (EIU) &  &  &  &  &  & $-$0.069 & $-$0.017 \\
+ &  &  &  &  &  & (0.174) & (0.151) \\[2pt]
+Baseline aid (2013--2018) &  &  &  &  &  &  & 0.005$^{***}$ \\
+ &  &  &  &  &  &  & (0.001) \\[2pt]
+\midrule
+Observations & 91 & 90 & 90 & 90 & 88 & 85 & 85 \\
+$R^2$ & 0.028 & 0.034 & 0.044 & 0.044 & 0.096 & 0.118 & 0.318 \\
+Adjusted $R^2$ & $-$0.006 & $-$0.011 & $-$0.013 & $-$0.025 & 0.017 & 0.025 & 0.236 \\
+AIC & 348.9 & 345.1 & 346.3 & 348.2 & 338.9 & 325.4 & 305.6 \\
+BIC & 361.5 & 360.1 & 363.8 & 368.2 & 361.2 & 349.8 & 332.4 \\
+RMSE & 1.56 & 1.54 & 1.53 & 1.53 & 1.50 & 1.46 & 1.28 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize\raggedright \emph{Note:} Dependent variable is $\log(1+\text{Chinese aid, 2019--2021})$. OLS with robust (HC1) standard errors in parentheses. $^{+}p<0.1$, $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.\par}
+\end{table}
+
+Interaction between economic inequality and the liberal democracy indicator shows a negative coefficient, suggesting that in liberal democracies, the effect of inequality on aid is less pronounced.
+
+However, these interaction effects are statistically insignificant, and baseline aid remains the dominant predictor.
+
+\subsection{Sector-Specific Regression Analysis}
+Having found that economic inequality (Gini) has limited influence on total Chinese aid once baseline aid is included, we next investigate whether corruption alters aid allocation patterns across different types of sectors. To explore this, we group sectors into two broad categories: humanitarian-focused including health, education, and politically strategic such as. By comparing these two sets, we assess whether corruption drives allocation toward “low-accountability” infrastructure- and energy-type sectors.
+
+\textbf{Humanitarian (Health, Education):} Corruption shows weak or negative association, generally insignificant.  (Table from regression\_results\_HEALTH.html), and Education (Table from regression\_results\_EDUCATION.html). In both sectors, our findings indicate that corruption has a generally weaker or negative relationship with Chinese aid allocation.
+
+\textbf{Strategic (Transport, Industry):} Corruption is positively and often significantly related to aid flows, consistent with strategic prioritization in corrupt contexts. These included Transport and Storage (Table from regression\_results\_TRANSPORT.AND.STORAGE.html), Industry, Mining \& Construction (Table from regression\_results\_INDUSTRY..MINING..CONSTRUCTION.html), and Other Commodity Assistance (Table from regression\_results\_OTHER.COMMODITY.ASSISTANCE.html).
+
+\subsubsection*{Comparison}
+In summary, corruption appears to play a larger and statistically more significant role in determining Chinese aid flows to politically strategic sectors, such as transport infrastructure and industry, compared to humanitarian sectors like health and education. This aligns strongly with our theoretical expectation: in corrupt contexts, Chinese aid allocation shifts toward sectors demanding less accountability and oversight.
+
+\subsection{Interpretation of Results}
+Our overall regression analysis (Models M1–M7) shows that once we include baseline aid and other key controls in the final specification (Model M7), neither Gini nor corruption is a statistically significant predictor of total Chinese aid. In other words, whatever correlation may appear in simpler models fades after we account for baseline aid, which ultimately explains the largest share of variation in overall aid flows.
+
+Turning to the interaction model, we find no strong evidence that corruption’s effect on total aid allocation meaningfully differs by regime type. The interaction terms are not statistically significant, suggesting that any inequality and corruption effect on overall aid does not systematically vary between liberal democracies and non-liberal regimes in our dataset.
+
+Sector-specific analyses provide additional nuance to our understanding. In humanitarian sectors such as Health and Education, the influence of corruption on aid allocation is either insignificant or negatively correlated. This suggests a reluctance by Chinese donors to allocate aid in corrupt environments for sectors demanding stringent transparency and accountability. Conversely, politically strategic sectors like Transport and Storage, Industry, Mining, and Construction, and Other Commodity Assistance clearly demonstrate a robust positive relationship with corruption levels, confirming that aid in these sectors is more responsive to strategic rather than humanitarian considerations.
+
+Finally, the scatter plot (Figure 1) highlights broader macro-level trends, showing how Gini correlates with aid levels before controls. Corruption emerges as a key factor in steering aid toward strategic sectors although inequality fails to explain total Chinese aid in the final model. These findings show the need for international policy frameworks that address governance weaknesses in recipient nations, especially if the goal is to channel aid into more transparent, accountability-heavy domains.
+
+\section{Conclusion and Limitations}
+\subsection{Limitations}
+\begin{itemize}
+\item Measurement: The Gini index provides only a small part of income inequality and may overlook broader socioeconomic complexities. Likewise, the Corruption Perception Index is subjective.
+\item Data \& Method:
+\begin{itemize}
+\item We are merging multiple datasets and aggregating variables over time may mask temporal dynamics.
+\item There is potential omitted variable bias remains due to unobserved factors such as geopolitical considerations.
+\end{itemize}
+\end{itemize}
+\subsection{Robustness and Future Research}
+\begin{itemize}
+\item Diagnostics:
+\begin{itemize}
+\item Diagnostic plots (Residuals vs. Fitted and Q–Q) indicate that the regression models generally satisfy key assumptions (homoscedasticity, normality).
+\end{itemize}
+\item Future Directions:
+\begin{itemize}
+\item In the future, alternative measures of governance or inequality combined with instrumental variable techniques may better address endogeneity. A panel or case-study design could also shed light on how inequality and corruption evolve alongside Chinese aid flows, offering a richer causal perspective.
+\end{itemize}
+\end{itemize}
+\subsection{Conclusion}
+Our analysis merged AidData’s Chinese aid data (2000–2021) with cross-country indicators from Our World in Data (2013–2023) to investigate whether higher economic inequality (Gini) predicts how much Chinese aid a country receives, and whether that relationship changes across sectors or depends on corruption. While we found that baseline aid is the most robust predictor of total Chinese aid, Gini and other governance variables which include corruption will play a smaller role. Specifically, once we disaggregate aid by sector, corruption clearly emerges as a driver of Chinese investment in strategic or infrastructure-heavy projects, consistent with the notion that Beijing favors less “accountability-demanding” spending in more corrupt environments. These findings demonstrate the complexity of Chinese aid allocation and show the need for both broader measurements of inequality and deeper examination of corruption’s sectoral effects.
+
+\section*{Acknowledgements}
+I used ChatGPT to troubleshoot R code: resolving errors in data manipulation, making the code clearer and improving the look of the plots. All analyses were independently validated, and all interpretations, analyses and conclusions in this paper are my own.
+
+\appendix
+\section{Regression Tables}
+Overall Model Results (Table A1: Models M1–M7) is included above.
+
+\subsection{Sector-Specific Regression Results}
+\subsubsection*{Humanitarian-Focused Sectors}
+These sectors generally involve higher accountability requirements and oversight mechanisms:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-101-image4.png}
+\caption*{\textbf{Table 4:} Education}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-103-image23.png}
+\caption*{\textbf{Table 5:} Health}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-105-image9.png}
+\caption*{\textbf{Table 6:} Developmental Food Aid / Food Security Assistance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-107-image14.png}
+\caption*{\textbf{Table 7:} Water Supply and Sanitation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-109-image18.png}
+\caption*{\textbf{Table 8:} Population Policies \& Reproductive Health}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-111-image16.png}
+\caption*{\textbf{Table 9:} Disaster Prevention and Preparedness}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-113-image26.png}
+\caption*{\textbf{Table 10:} Reconstruction Relief and Rehabilitation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-115-image12.png}
+\caption*{\textbf{Table 11:} Emergency Response}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-117-image7.png}
+\caption*{\textbf{Table 12:} Developmental Food Aid / Food Security Assistance}
+\end{figure}
+
+\subsubsection*{Politically Strategic Sectors (Infrastructure \& Economic-Focused)}
+These sectors typically involve less stringent oversight, allowing for strategic allocation in contexts of high corruption:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-121-image21.png}
+\caption*{\textbf{Table 13:} Transport and Storage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-123-image25.png}
+\caption*{\textbf{Table 14:} Industry, Mining, and Construction}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-125-image15.png}
+\caption*{\textbf{Table 15:} Energy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-127-image27.png}
+\caption*{\textbf{Table 16:} Action Relating to Debt}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-129-image5.png}
+\caption*{\textbf{Table 17:} Banking and Financial Services}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-131-image6.png}
+\caption*{\textbf{Table 18:} Trade Policies and Regulations}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-133-image19.png}
+\caption*{\textbf{Table 19:} Other Multisector}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-135-image24.png}
+\caption*{\textbf{Table 20:} Other Commodity Assistance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-137-image11.png}
+\caption*{\textbf{Table 21:} General Budget Support}
+\end{figure}
+
+\begin{center}\small \textbf{Table 22:} Communications\\\emph{[no table under this heading in the original file]}\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-140-image10.png}
+\caption*{\textbf{Table 23:} Banking and Financial Services}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-142-image22.png}
+\caption*{\textbf{Table 24:} Action Relating to Debt}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-144-image8.png}
+\caption*{\textbf{Table 25:} Other Commodity Assistance}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{fig-146-image13.png}
+\caption*{\textbf{Table 26:} Agriculture, Forestry, and Fishing}
+\end{figure}
+
+\emph{Note}:
+
+Tables clearly indicate the dependent variable (log of Chinese aid allocation), independent variables, coefficient estimates, standard errors, t-statistics, and significance levels.
+
+\section{Regression Diagnostics}
+We conducted thorough diagnostic checks to ensure that our regression models satisfy the Gauss-Markov (G-M) assumptions and provide reliable results.
+
+\paragraph*{Diagnostic Plots:}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{fig-153-image1.png}
+\caption*{\textbf{Figure 2:} Residuals vs.\ Fitted Values}
+\end{figure}
+
+This plot checks the assumption of homoscedasticity and linearity of residuals. Residuals are evenly distributed around zero, without clear patterns or increasing/decreasing trends, supporting that these assumptions are reasonably met.
+
+\begin{center}\fbox{\parbox{0.6\linewidth}{\centering\small\textbf{Figure 3:} Q--Q Plot of Residuals\\[0.3em]\emph{[Q--Q plot image missing from the original file]}}}\end{center}
+
+The Q–Q plot visually assesses the normality of residuals. Residual points align closely with the theoretical quantiles, indicating normality and validating our regression analyses.
+
+Overall, diagnostic checks support that our regression models satisfy core assumptions of Ordinary Least Squares (OLS), including linearity, homoscedasticity, and normality of residuals, reinforcing the robustness and reliability of our findings.
+
+\end{document}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Childhood · Sky Yang</title>
+  <meta name="description" content="Sky Yang">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0b07">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&display=swap">
+  
+  <link rel="preload" as="image" href="/img/wings.jpg" fetchpriority="high">
+  <style>
+    :root { --hello: "Newsreader", Georgia, serif; --type: "Newsreader", Georgia, serif; --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --fg: #504945; --ink: #f6eedc; --ink-soft: rgba(246, 238, 220, 0.78); --dimtext: 0.26; }
+    html { scrollbar-width: none; } body { margin: 0; -webkit-font-smoothing: antialiased; }
+    html::-webkit-scrollbar { display: none; }
+    body.story-page { background: #0f0b07; }
+    body.story-page.is-day { background: #fff; }
+    ::selection { background: rgba(255, 170, 90, 0.35); }
+
+    /* photos: plain composited layers, moved only with transform + opacity */
+    .stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; overflow: hidden; z-index: 0; background: #0f0b07; contain: strict; }
+    .ph { position: absolute; inset: 0; display: flex; opacity: 0; visibility: hidden; will-change: transform, opacity; backface-visibility: hidden; }
+    .ph img { flex: 1 1 0; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+    .ph .dim { position: absolute; inset: 0; background: #0f0b07; opacity: 0; will-change: opacity; }
+    .ph img.dell { object-position: 40% 72%; }
+    @media (max-aspect-ratio: 1/1) { .ph { flex-direction: column; } .ph img.dell { object-position: 25% 40%; } }
+
+    #scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none; will-change: opacity;
+      background: linear-gradient(to top, rgba(14, 9, 4, 0.86) 0%, rgba(14, 9, 4, 0.5) 30%, rgba(14, 9, 4, 0) 60%),
+                  linear-gradient(to bottom, rgba(14, 9, 4, 0.35) 0%, rgba(14, 9, 4, 0) 14%); }
+    #veil { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 1; will-change: opacity; }
+
+    .home { position: fixed; top: max(1rem, env(safe-area-inset-top)); left: 1.1rem; z-index: 5; font-family: "Iowan Old Style", Georgia, serif; font-size: .9rem; color: var(--ink-soft); text-decoration: none; text-shadow: 0 1px 12px rgba(0,0,0,.4); transition: color .2s ease; -webkit-tap-highlight-color: transparent; }
+    .home:hover { color: #fff; }
+    body.is-day .home { color: #676767; text-shadow: none; }
+    body.story-page .site-header { background: transparent; }
+    body.story-page .top-nav a { color: var(--ink-soft); text-shadow: 0 1px 12px rgba(0,0,0,.4); transition: color .2s ease; }
+    body.story-page .top-nav a:hover { color: #fff; }
+    body.story-page.is-day .site-header { background: var(--bg); }
+    body.story-page.is-day .top-nav a { color: var(--fg4); text-shadow: none; }
+    body.story-page.is-day .top-nav a:hover { color: var(--fg); }
+
+    #story { position: relative; z-index: 2; }
+    .beats { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+    .beat { position: absolute; left: 7vw; bottom: 12vh; width: min(36rem, 46vw); color: var(--ink); opacity: 0; visibility: hidden; will-change: opacity, transform; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+    .beat p { font-family: var(--type); font-weight: 400; font-size: clamp(1.22rem, 1rem + 0.85vw, 1.75rem); line-height: 1.38; letter-spacing: -0.006em; margin: 0; text-wrap: pretty; font-optical-sizing: auto; }
+    .beat p .rest { opacity: var(--dimtext); }
+    .f-in .beat p { font-weight: 400; letter-spacing: -0.014em; line-height: 1.42; }
+
+    .beat-hello { left: 0; right: 0; width: auto; bottom: auto; top: 50%; transform: translateY(-50%); text-align: center; }
+    .beat-hello h1 { opacity: 0; font-family: var(--hello); font-weight: 400; margin: 0; color: var(--ink); font-size: clamp(3.4rem, 2.2rem + 5.5vw, 6.4rem); line-height: 1; letter-spacing: -0.025em; font-optical-sizing: auto; }
+    .f-is .beat-hello h1 { letter-spacing: -0.01em; font-size: clamp(3.8rem, 2.4rem + 6.5vw, 7.4rem); }
+    .f-in .beat-hello h1 { font-weight: 500; letter-spacing: -0.045em; }
+    .hello-in { animation: helloIn 0.5s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes helloIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .hint { position: fixed; left: 50%; bottom: max(5vh, calc(env(safe-area-inset-bottom) + 1.5rem)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); z-index: 3; pointer-events: none; will-change: opacity; }
+    .hint i { display: block; width: 1px; height: 38px; background: linear-gradient(var(--ink-soft), transparent); transform-origin: top; animation: drip 1.8s cubic-bezier(.16,1,.3,1) infinite; }
+    @keyframes drip { 0% { transform: scaleY(0); opacity: 1 } 70% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(1); opacity: 0 } }
+
+    .rail { position: fixed; right: max(16px, env(safe-area-inset-right)); top: 50%; height: 32vh; width: 2px; transform: translateY(-50%); z-index: 3; pointer-events: none; background: rgba(246, 238, 220, 0.22); border-radius: 2px; transition: opacity .2s ease; }
+    .rail-fill { position: absolute; inset: 0; background: var(--ink); border-radius: 2px; transform-origin: top; transform: scaleY(0); will-change: transform; }
+    .rail i { position: absolute; left: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #2a2018; box-shadow: inset 0 0 0 1.5px rgba(246, 238, 220, 0.5); }
+    .rail i.on { background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    body.is-day .rail, body.is-day .hint { opacity: 0 !important; }
+
+    .who-block { min-height: 100vh; display: grid; place-items: center; text-align: center; position: relative; z-index: 2; }
+    .who-block .back { margin: 1.4rem 0 0; font-family: "Iowan Old Style", Georgia, serif; font-size: 1rem; }
+    .who-block .back a { color: #676767; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,.25); }
+    #who { opacity: 0; }
+    .who-block h2 { opacity: 1 !important; font-family: var(--hello); font-weight: 400; color: var(--fg); margin: 0; font-size: clamp(2.2rem, 1.6rem + 3vw, 4rem); letter-spacing: -0.02em; line-height: 1.05; opacity: 0; }
+    .f-in .who-block h2 { font-weight: 500; letter-spacing: -0.04em; }
+    .bio-wrap { position: relative; z-index: 2; }
+    body.story-page main.content.page { position: relative; z-index: 2; background: #fff; padding-top: 1rem; }
+    body.story-page .site-footer { position: relative; z-index: 2; background: #fff; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .beat { left: 7vw; right: 7vw; width: auto; bottom: max(8vh, calc(env(safe-area-inset-bottom) + 2.5rem)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hint i { animation: none; } .hello-in { animation-duration: .01s; } }
+  </style>
+</head>
+<body class="story-page">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="ph" data-slot="0"><img src="/img/wings.jpg" alt="" style="object-position:44% 52%" fetchpriority="high"><span class="dim"></span></div>
+    <div class="ph" data-slot="1"><img class="dell" src="/img/dell.jpg" alt="" decoding="async"><img src="/img/computer.jpg" alt="" style="object-position:45% 38%" decoding="async"></div>
+    <div class="ph" data-slot="2"><img src="/img/robotics.jpg" alt="" style="object-position:45% 50%" decoding="async"></div>
+    <div class="ph" data-slot="3"><img src="/img/everest.jpg" alt="" style="object-position:60% 50%" decoding="async"><img src="/img/horse.jpg" alt="" style="object-position:62% 55%" decoding="async"></div>
+    <div class="ph" data-slot="4"><img src="/img/history.jpg" alt="" style="object-position:50% 50%" decoding="async"></div>
+  </div>
+  <div id="scrim" aria-hidden="true"></div>
+  <div id="veil" aria-hidden="true"></div>
+
+  <a class="home" href="/">&larr; home</a>
+
+  <div class="beats">
+    <section class="beat beat-hello" data-beat="0"><h1 id="hello">My childhood</h1></section>
+    <section class="beat" data-beat="1"><p>As a kid I was convinced that if you built the right pair of wings, you could fly. I still believe a version of that. Most things people call impossible just haven't been tried by someone stubborn enough.</p></section>
+    <section class="beat" data-beat="2"><p>I grew up in rooms full of computers and took apart whatever I could reach: motherboards, CPUs, GPUs. What hooked me was that a few lines of text could make a machine do something new.</p></section>
+    <section class="beat" data-beat="3"><p>Then I found robotics. I won 1st place at the VEX Robotics competition in Sichuan province, the only elementary schooler up against middle and high schoolers. It taught me early that age matters much less than how long you're willing to stay with a problem.</p></section>
+    <section class="beat" data-beat="4"><p>I traveled a lot growing up, from Everest Base Camp in Tibet to the Mongolian desert. I've always been curious why each place turned out the way it did.</p></section>
+    <section class="beat" data-beat="5"><p>That curiosity got me into history, and history got me into game theory, because it explains a lot about why people do what they do.</p></section>
+  </div>
+  <span class="hint" id="hint">Scroll<i></i></span>
+  <nav class="rail" id="rail" aria-hidden="true"><span class="rail-fill" id="railFill"></span></nav>
+
+  <div id="story" aria-hidden="true"></div>
+
+  <div class="bio-wrap">
+    <section class="who-block"><div id="who"><h2 style="opacity:1">This is who I am.</h2><p class="back"><a href="/">back to home</a></p></div></section>
+  </div>
+
+  <script>
+  (function () {
+    // scroll length of each scene in viewport heights: the hello is short, each photo scene about one screen
+    var LEN = [0.6, 1.1, 1.1, 1.15, 1.05, 1.2];
+    var CAM = [-0.14, 0, 1, 2, 3, 4, 5.25];   // camera stop per scene, in photo slots (scene 0 sits a bit back on the wings photo)
+    var SLOT_OF_BEAT = [0, 0, 1, 2, 3, 4];
+    var G = 1.25;                             // depth gap between photos (1 = resting distance)
+    var REVEAL_END = 0.38, OUT_A = 0.6, OUT_B = 0.7, FLY = 0.58;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var body = document.body, story = document.getElementById('story'), veil = document.getElementById('veil'), scrim = document.getElementById('scrim');
+    var hint = document.getElementById('hint'), who = document.getElementById('who'), rail = document.getElementById('rail'), railFill = document.getElementById('railFill');
+    var phs = [].slice.call(document.querySelectorAll('.ph')), dim = phs[0].querySelector('.dim');
+    phs.forEach(function (ph, k) { ph.style.zIndex = 10 - k; });
+    var beats = [].slice.call(document.querySelectorAll('.beat'));
+    var N = LEN.length;
+
+    var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var smooth = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    var ease = function (t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); };   // gentle sine, no slow cubic tails
+
+    // word-by-word reveal with three text nodes per paragraph (lit, current word, rest)
+    var texts = beats.map(function (el, i) {
+      if (i === 0) return null;
+      var p = el.querySelector('p'), words = p.textContent.trim().split(/\s+/);
+      p.setAttribute('aria-label', words.join(' ')); p.textContent = '';
+      var lit = document.createElement('span'), cur = document.createElement('span'), rest = document.createElement('span');
+      rest.className = 'rest'; [lit, cur, rest].forEach(function (s) { s.setAttribute('aria-hidden', 'true'); p.appendChild(s); });
+      return { words: words, lit: lit, cur: cur, rest: rest, key: '' };
+    });
+    function reveal(T, x) {
+      var n = x * T.words.length, k = Math.min(T.words.length, Math.floor(n)), frac = n - k;
+      var key = k + ':' + (k < T.words.length ? Math.round(frac * 10) : 0);
+      if (key === T.key) return; T.key = key;
+      T.lit.textContent = T.words.slice(0, k).join(' ') + (k ? ' ' : '');
+      if (k < T.words.length) {
+        T.cur.textContent = T.words[k] + (k + 1 < T.words.length ? ' ' : '');
+        T.cur.style.opacity = (0.26 + 0.74 * Math.round(frac * 10) / 10).toFixed(2);
+        T.rest.textContent = T.words.slice(k + 1).join(' ');
+      } else { T.cur.textContent = ''; T.rest.textContent = ''; }
+    }
+
+    var vh, starts = [], total = 0, lastW = 0;
+    function measure() {
+      var h = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      if (innerWidth === lastW && vh && Math.abs(h - vh) < 160) return false;   // ignore iOS address bar show/hide
+      vh = h; lastW = innerWidth; total = 0;
+      for (var i = 0; i < N; i++) { starts[i] = total; total += LEN[i] * vh; }
+      story.style.height = total + 'px';
+      [].slice.call(rail.querySelectorAll('i')).forEach(function (t) { t.remove(); });
+      for (var k = 1; k < N; k++) { var t = document.createElement('i'); t.style.top = (starts[k] / total * 100) + '%'; rail.appendChild(t); }
+      return true;
+    }
+    var ticks;
+
+    var cache = new WeakMap();
+    function set(el, prop, v) { var m = cache.get(el); if (!m) { m = {}; cache.set(el, m); } if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } }
+
+    function update() {
+      queued = false;
+      var y = window.scrollY, i = 0;
+      while (i < N - 1 && y >= starts[i + 1]) i++;
+      var fr = clamp((y - starts[i]) / (LEN[i] * vh));
+
+      // camera
+      var f = i === 0 ? smooth(0.15, 1, fr) : ease(clamp((fr - FLY) / (1 - FLY)));
+      var c = CAM[i] + (CAM[i + 1] - CAM[i]) * f;
+      phs.forEach(function (ph, k) {
+        var d = (k - c) * G + 1;                       // distance from camera; 1 = fills the screen
+        var op = smooth(0.32, 0.86, d) * (1 - smooth(1.15, 1 + G * 0.9, d));
+        if (reduce) op = clamp(1 - Math.abs(k - c));
+        set(ph, 'visibility', op > 0.003 ? 'visible' : 'hidden');
+        if (op <= 0.003) return;
+        var s = reduce ? 1 : 1 / Math.max(d, 0.2);
+        var tilt = (k % 2 ? -1 : 1) * 0.9 * clamp(1 - d) ;   // tiny roll while flying through
+        set(ph, 'opacity', op.toFixed(3));
+        set(ph, 'transform', 'translate3d(0,0,0) scale(' + s.toFixed(4) + ') rotate(' + tilt.toFixed(2) + 'deg)');
+      });
+      // wings photo starts dim under the hello and brightens into scene 1
+      set(dim, 'opacity', (0.55 * (1 - smooth(0.1, 1, i === 0 ? fr : 1))).toFixed(3));
+
+      // text
+      beats.forEach(function (el, b) {
+        var a = 0, lift = 0;
+        if (b === 0) { a = i === 0 ? 1 - smooth(0.2, 0.55, fr) : 0; }
+        else if (b === i) { a = smooth(-0.01, 0.06, fr) * (1 - smooth(OUT_A, OUT_B, fr)); lift = -18 * smooth(OUT_A, OUT_B, fr); reveal(texts[b], reduce ? 1 : clamp(fr / REVEAL_END)); }
+        set(el, 'visibility', a > 0.003 ? 'visible' : 'hidden');
+        if (a > 0.003) {
+          set(el, 'opacity', a.toFixed(3));
+          if (b) set(el, 'transform', 'translate3d(0,' + lift.toFixed(1) + 'px,0)');
+        }
+      });
+
+      // end: through the last photo into white, then the bio
+      var day = i === N - 1 ? smooth(0.25, 0.9, f) : 0;
+      if (y >= starts[N - 1] + LEN[N - 1] * vh) day = 1;
+      set(veil, 'opacity', day.toFixed(3));
+      set(scrim, 'opacity', (1 - smooth(0, 0.5, day)).toFixed(3));
+      set(who, 'opacity', day.toFixed(3));
+      body.classList.toggle('is-day', day > 0.6);
+
+      set(hint, 'opacity', (1 - smooth(0.04, 0.4, i === 0 ? fr : 1)).toFixed(3));
+      set(railFill, 'transform', 'scaleY(' + clamp(y / total).toFixed(4) + ')');
+      if (!ticks) ticks = rail.querySelectorAll('i');
+      [].forEach.call(ticks, function (t, k) { t.classList.toggle('on', y >= starts[k + 1] - 2); });
+    }
+
+    var queued = false;
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    measure(); update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', function () { if (measure()) { ticks = null; } queue(); });
+
+    var hello = document.getElementById('hello');
+    var show = function () { hello.classList.add('hello-in'); };
+    if (document.fonts && document.fonts.ready) { var done = false; document.fonts.ready.then(function () { if (!done) { done = true; show(); } }); setTimeout(function () { if (!done) { done = true; show(); } }, 500); } else show();
+  })();
+  </script>
+</body>
+</html>

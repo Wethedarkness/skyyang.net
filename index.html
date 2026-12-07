@@ -2,56 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sky Yang</title>
   <meta name="description" content="Sky Yang">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Sky Yang">
-  <meta property="og:description" content="Sky Yang">
-  <meta property="og:url" content="https://skyyang.net">
-  <meta property="og:site_name" content="Sky Yang">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sky Yang">
-  <meta name="twitter:description" content="Sky Yang">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --paper:#ffffff; --ink:#282828; --head:#504945; --muted:#676767; --faint:#969696; --line:rgba(0,0,0,.09); --accent:#676767; }
+    * { box-sizing:border-box; }
+    html { background:var(--paper); color:var(--ink); font-family:"Iowan Old Style","Iowan Old Style BT",Georgia,serif; line-height:1.6; -webkit-text-size-adjust:100%; color-scheme:light; }
+    body { margin:0; -webkit-font-smoothing:antialiased; font-size:17px; }
+    main { max-width:36rem; margin:7rem auto 4rem; padding:0 1.5rem; }
+    h1 { font-size:1.35rem; font-weight:600; color:var(--head); margin:0 0 1.2rem; line-height:1.4; }
+    h2 { font-size:1.15rem; font-weight:600; color:var(--head); margin:2.4rem 0 .6rem; }
+    p { margin:.9rem 0; }
+    ul { list-style:square; margin:.9rem 0; padding-left:1.25rem; }
+    li { margin:.15rem 0; padding-left:.25rem; }
+    a { color:inherit; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--accent) 30%, transparent); text-underline-offset:2px; text-decoration-thickness:1px; transition:text-decoration-color .15s ease; -webkit-tap-highlight-color:transparent; }
+    @media (hover:hover){ a:hover{ color:var(--head); text-decoration-color:color-mix(in srgb, var(--head) 40%, transparent); } }
+    footer { max-width:36rem; margin:0 auto 3rem; padding:0 1.5rem; color:var(--faint); font-size:.85rem; }
+
+    /* file-tree nav, like Neo's */
+    .tree { position:fixed; top:1rem; left:1rem; width:14.5rem; padding:.55rem .7rem .6rem; border:1px solid var(--line); border-radius:5px; font-size:.875rem; line-height:1.55; color:var(--muted); z-index:10; }
+    .tree a, .tree button { display:block; color:var(--muted); text-decoration:none; font:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:left; -webkit-tap-highlight-color:transparent; }
+    .tree a.on { color:var(--ink); }
+    @media (hover:hover){ .tree a:hover, .tree button:hover { color:var(--ink); } }
+    .tree .label { display:block; color:var(--faint); }
+    .tree .kids { margin-left:.3rem; padding-left:.8rem; border-left:1px solid var(--line); }
+    @media (max-width:1100px){
+      .tree { position:static; width:auto; max-width:36rem; margin:1rem auto 0; border:0; padding:0 1.5rem; display:flex; flex-wrap:wrap; gap:0 1rem; }
+      .tree a, .tree button { padding:.45rem 0; }
+      .tree .kids { display:contents; }
+      .tree .label { display:none; }
+      main { margin-top:3.5rem; }
+    }
+  </style>
 </head>
 <body>
-  <header id="header">
-    <div class="site-header">
-      <div class="navbar-spacer"></div>
-      <nav class="top-nav">
-        <a href="/">Main</a>
-        <a href="/papers/">Papers</a>
-        <a href="/blog/">Blog</a>
-      </nav>
+  <nav class="tree" aria-label="Site">
+    <a class="on" aria-current="page" href="/">home</a>
+    <div class="kids">
+      <a href="/research/">curiosities</a>
+      <a href="/news/">news</a>
+      <a target="_blank" rel="noopener" href="/resume/Sky_Yang_Resume.pdf">resume</a>
+      <a href="/childhood/">childhood</a>
     </div>
-  </header>
+    <span class="label">elsewhere</span>
+    <div class="kids">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/skyyang/">linkedin</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://x.com/skygodkingdom">twitter</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/skygodkingdom">instagram</a>
+    </div>
+  </nav>
 
-  <main id="main" class="index content page">
-    <h1 class="site-name">Sky Yang</h1>
-    <article class="content">
-      <p>I'm building <a target="_blank" rel="noopener noreferrer" href="https://imagineai.me">Imagine AI (YC F25)</a>, based in San Francisco. We're a research and software company trying to model modern B2B growth. The question I'm stuck on is how trust moves between people and companies, and what AI is quietly doing to it.</p>
-      <p>I come at this as a practitioner more than a theorist. Most of what I believe comes from sitting inside real companies and watching what actually earns attention, one experiment at a time. The topics I keep coming back to are</p>
-      <ul>
-        <li>game theory,</li>
-        <li>network economics,</li>
-        <li>resource allocation,</li>
-        <li>and econometrics.</li>
-      </ul>
-      <p>Before this, my training was in political economy rather than software: UC San Diego (where I was student body president), a short research stint at Cambridge, and Break the Outbreak, a nonprofit I ran through the pandemic. Those years taught me more about how people organize than any theory did.</p>
-      <p>I learn by building things, putting them in front of people, and writing down what happens. I'd call myself an empiricist more than a visionary; I trust what I can test.</p>
-      <p>You can read my <a href="/blog/">blog</a>, or connect with me on <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/skyyang/">LinkedIn</a> or <a target="_blank" rel="noopener noreferrer" href="https://x.com/skygodkingdom">Twitter</a>. I'm also on <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/skygodkingdom">Instagram</a>.</p>
-    </article>
+  <main>
+    <h1>Hello everyone!</h1>
+    <p>I am Sky Yang, Co-founder of <a target="_blank" rel="noopener noreferrer" href="https://useimagine.ai">Imagine AI</a> (<a target="_blank" rel="noopener noreferrer" href="https://www.ycombinator.com/companies/imagine-ai">Y Combinator F25</a>).</p>
+    <p>I have been working on and thinking a lot about <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1606.06565">AI safety</a>, specifically <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2410.13691">physical AI safety</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.nber.org/papers/w28453">global equity</a>. My life-long dream is to bridge the divides between people so humanity can come together: unify currencies (as <a target="_blank" rel="noopener noreferrer" href="https://history.state.gov/historicaldocuments/frus1942v01/d160">John Maynard Keynes envisioned</a>), dissolve borders and have all of us working on improving humanity's quality of life and move beyond the stars.</p>
+    <p>In 2025, while I was doing my master's in international affairs at UC San Diego, my cofounder <a target="_blank" rel="noopener noreferrer" href="https://www.neolee.xyz">Neo</a> showed me his research on whether language models could impersonate real people. It was convincing enough to get me thinking about AI safety and what it does to trust between people, and useful enough that we spun it out as Imagine AI, which joined Y Combinator Fall 25.</p>
+    <p>Since then I've mostly worked on agent design, modeling how people write and talk to each other. We grew Imagine AI to $1.2M in annual recurring revenue across 50+ companies, including MongoDB, Rippling, Cognition and Corgi Insurance, and it has driven $40M+ in revenue pipeline for our customers. I was also early to running my own AI agents, and The New York Times opened <a target="_blank" rel="noopener noreferrer" href="https://www.nytimes.com/2026/03/19/business/ai-agents-anxiety-openclaw.html">its story on the AI agent craze</a> with me.</p>
+    <p>Before that I was at UC San Diego's <a target="_blank" rel="noopener noreferrer" href="https://gps.ucsd.edu">School of Global Policy and Strategy</a>. Here's <a href="/research/">some of what I've been curious about</a>, and I was also a visiting researcher at the University of Cambridge, Pembroke College, where I did <a target="_blank" rel="noopener noreferrer" href="/papers/governing-the-commons/governing-the-commons.pdf">research on global public goods</a>, building on Ostrom and Hardin, and argued that things like climate stability and peace need top-down international cooperation.</p>
+    <p>In 2022 I became the first student to win <a target="_blank" rel="noopener noreferrer" href="https://today.ucsd.edu/story/meet-your-new-student-government-leaders">student body president</a> at UC San Diego as a first-year, representing 32,000 students and running a $7M budget with 230 staff. <a target="_blank" rel="noopener noreferrer" href="https://vcsacl.ucsd.edu/about/vc-staff.html">Vice Chancellor Alysson Satterlund</a> was a great mentor to me through all of it. We negotiated $1.50/hr raises for 1,300+ campus dining and housing workers, and during the 2022 UC strike I joined other UC student body presidents in <a target="_blank" rel="noopener noreferrer" href="https://www.wsj.com/articles/university-of-california-strike-continues-for-third-week-as-finals-near-11669906583">publicly backing</a> graduate workers in their push for higher wages. I also co-chaired the <a target="_blank" rel="noopener noreferrer" href="https://ucsa.org">UC Council of Presidents</a>, where we lobbied lawmakers and the <a target="_blank" rel="noopener noreferrer" href="https://regents.universityofcalifornia.edu">Regents</a> for 285,000+ UC students and helped win a four-year housing guarantee by 2030. Somewhere in there I was also a fellow at the <a target="_blank" rel="noopener noreferrer" href="https://www.theripplecenter.org">Ripple Center</a>.</p>
+    <p>In summer 2021, more than a year before <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/chatgpt/">ChatGPT</a>, I was already making training data for AI. At <a target="_blank" rel="noopener noreferrer" href="https://www.magicdatatech.com">Magic Data Tech</a> I recruited 800 paid testers in the San Francisco Bay Area to record their accents and dialects.</p>
+    <p>And back in 2020 when COVID hit, there was a mask shortage in the United States. I wanted to do some good and make a difference, so I started making PPE at home and donating it to food industry workers. Soon Dublin Vice Mayor Arun Goel <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/abgoel/posts/10157524534517503">endorsed us</a> and became an advisor, and we grew into <a target="_blank" rel="noopener noreferrer" href="https://breaktheoutbreak.org">Break the Outbreak</a>, a student 501(c)(3) nonprofit with 53 chapters in 18 states that got 26,000+ pieces of PPE to people who needed it. Our volunteers put in 30,000+ hours, and the work was recognized by <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Dianne_Feinstein">Sen. Dianne Feinstein</a> and <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Eric_Swalwell">Rep. Eric Swalwell</a>. I also received the <a href="/pvsa/">President's Volunteer Service Gold Award</a>.</p>
+    <p>You can also read about <a href="/childhood/">my childhood</a>.</p>
   </main>
-
-  <footer class="site-footer">
-    <span>&copy; 2026 Sky Yang</span>
-  </footer>
+  <footer>&copy; 2026 Sky Yang</footer>
 </body>
 </html>
