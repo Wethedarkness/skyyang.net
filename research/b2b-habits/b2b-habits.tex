@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Team Breadth, Cadence, Topic and Format:\\Testing Four Posting Habits of B2B Companies on LinkedIn}}
+\author{Sky Yang\\[2pt]\small Imagine AI, San Francisco\\\small\texttt{sky@imagineai.me}}
+\date{\small Working paper, December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{The short version}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Habit (Oct 2026 report) & Oct report & Now (95\% range) & Verdict \\
+\midrule
+Images over plain text & about 2.0$\times$ & 1.71$\times$ [1.67, 1.74] & holds, smaller \\
+Personal stories over industry takes & about 2.4$\times$ & 1.99$\times$ [1.93, 2.05] & holds, smaller \\
+Lots of people at the company post & about 7$\times$ & 3.9$\times$ [3.1, 4.9]; 2.0$\times$ [1.5, 2.6] in the strictest model & smaller, partly coverage \\
+Post 2--3 times a week & sweet spot & per post: 0.83$\times$ [0.81, 0.84] at 3 posts; weekly total: 2.89$\times$ [2.83, 2.96] & no sweet spot \\
+\bottomrule
+\end{tabularx}
+\caption{242,894 posts, 1,257 B2B companies, Jan 2025--Nov 2026. Details in the appendix.}
+\label{tab:summary}
+\end{table}
+
+\section{Why I went back}
+
+I always had a hard time evaluating and understanding how companies are really communicating. LinkedIn has been that connective tissue between companies, and I wanted to know more: what type of content, timing, how companies network, and how this relates to their revenue.
+
+I think our October report on the 4 habits to success on LinkedIn \citep{yang2026habits} was more commercial. Even though I tried to stay unbiased, the claim that lots of people at companies post is very true. Companies typically post. I thought there was a huge alpha in people posting on the same day. However, a lot of it could just be that the company has a lot of employees, and if a few of them post, it can look like coordinated content. (Same person, a day when 3+ colleagues also posted: 1.02$\times$ [0.99, 1.04] per post. Four or more regular posters vs zero or one, per company: 3.9$\times$ [3.1, 4.9] weekly reactions, and 2.0$\times$ [1.5, 2.6] when we also control for how many people posted at all.)
+
+\section{What was wrong with the October report}
+
+\paragraph{Reactions were counted too early.} When we scraped a post, the median count was taken about 3 days after posting, which is the big problem. Posts can keep getting reactions for weeks or months, and even months later people's posts still get re-engagement, though the engagement starts to drop off. I would say about 95\% of engagement is done within the first month, and the data supports it (Table~\ref{tab:age}). (Kept: posts read 14+ days after posting. 136,462 dropped, 242,894 kept.)
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccr}
+\toprule
+Count read this long after posting & Share of the 4+ month count & 95\% range & Posts \\
+\midrule
+0--2 days & 0.78 & [0.73, 0.82] & 46,912 \\
+3--6 days & 0.84 & [0.79, 0.88] & 28,247 \\
+7--13 days & 0.87 & [0.82, 0.92] & 19,059 \\
+14--29 days & 0.91 & [0.87, 0.96] & 23,107 \\
+30--59 days & 0.96 & [0.92, 1.00] & 21,589 \\
+60--119 days & 0.97 & [0.94, 1.00] & 27,993 \\
+120+ days & 1 (reference) & & 69,677 \\
+\bottomrule
+\end{tabular}
+\caption{Reactions by count age. 236,584 posts, 12,762 people.}
+\label{tab:age}
+\end{table}
+
+\paragraph{No intervals.} There were no intervals in the previous report, so the medians had no error bars, which is a real issue. This time we put a 95\% range on every main number.
+
+\paragraph{Comparing different accounts.} I think account-level differences are important. Different accounts have different follower counts and different audiences. The YC paper \citep{lee2026distribution} showed each person's reactions follow their own curve, so we don't compare people against each other, because when you compare different accounts you pick up account-level differences.
+
+\section{What held up and what didn't}
+
+\paragraph{Images and personal stories.} We put more data in this report, and we found that some claims, such as images doing much better, still hold. Images still do much better, but it went down from about 2$\times$ to about 1.71$\times$. Same for specific categories of content, such as personal stories, down from about 2.4$\times$ to 1.99$\times$. I think we have to be more strict in how we measure data in this research.
+
+\paragraph{Posting 2--3 times a week.} Posting 2 to 3 times a week, or however many times, does not have a direct correlation with how popular your post gets. Something to think about is that when you post less, your post may get more reactions. When you post more, all those reactions added together can be more than one or two posts with highly concentrated reactions. This is kind of undetermined. We're not able to figure that out deterministically. (Same person: a week with three posts gets 0.83$\times$ [0.81, 0.84] the reactions per post of a one-post week, and 2.89$\times$ [2.83, 2.96] the weekly total. Nothing special happens at 2--3 posts.)
+
+\section{Coverage}\label{sec:coverage}
+
+I pulled every account executive at one of our customers off LinkedIn and ran them through benchmark, 37 AEs + 3 sales leads. I realized we only had 2 of them tracked before and neither had ever been scraped, so our numbers for that company were basically marketing + one exec.
+
+\section{Limits}
+
+Obviously, we don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. What we're trying to do here is reverse engineer the LinkedIn algorithm and how it works. I also have to account for every time the LinkedIn algorithm changes. It could be every quarter, every few months or every few years. What the LinkedIn algorithm is at any given time is not deterministic.
+
+Reactions on LinkedIn are not results. There's a difference between the reaction given and the actual result. Reactions are observational data that we see for general top-of-funnel, top-level information.
+
+Per this LessWrong post I read this morning about separating evidence \citep{xu2021strong}, there is small evidence and there is overwhelming big evidence. Strong evidence is quite common, and it is possible to state strong evidence in many regards. But in practice, you have to separate your evidence, which is observational, from your theories, and stay clear about how strong you are in those theories and in that evidence.
+
+\section*{Conflict of interest}
+I think our October report was more commercial. Even though I try to stay unbiased, I co-founded Imagine AI, which runs the benchmark and sells a product that helps companies post on LinkedIn.
+
+\section*{Thanks, data and code}
+Neo Lee (framework). Imagine AI benchmark, read Dec 6, 2026. Code and results: skyyang.net.
+
+\clearpage
+\appendix
+\section{How it was measured}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Item & Detail \\
+\midrule
+Source & benchmark.useimagine.ai; public posts by B2B company pages and their founders, execs and employees \\
+Posts & original posts only (no reposts, no junk), Jan 1 2025 to Nov 20 2026, B2B or mixed companies \\
+Kept & 242,894 posts read 14+ days after posting (median 132 days); 136,462 dropped \\
+Who & 165,322 posts by 10,494 people; 65,982 by company pages \\
+Split & companies hashed into two halves (614 / 643); replication half = the test \\
+Outcome & $y=\ln(1+\text{reactions})$; multipliers on $1+$reactions \\
+Images, stories & 2,505 people with 18+ posts (140,085 posts); author + month fixed effects; log length and its square; errors clustered by author \citep{guimaraes2010simple,cameron2015practitioner} \\
+Team breadth & 1,164 companies, weekly reactions Sep 2025 to Aug 2026; regular poster = 12+ posts in 52 weeks; log page followers, log tracked people, industry fixed effects; robust errors \\
+Cadence & 71,538 person-weeks with 1+ post; person + calendar-week fixed effects; clustered by person \\
+Same-day check & 147,168 posts by 2,635 people with 18+ posts; author + month fixed effects; log length \\
+Topic labels & language-model classifier; 82.7\% (old) and 89.6\% (current) accuracy on a 306-post set, model-assisted labels, no human coders \\
+Pre-registration & none; no timestamped record predates the analysis \\
+Multiple tests & four replication-half tests, Holm-corrected; all $p<10^{-11}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Design.}
+\end{table}
+
+\begin{equation*}
+y_{ip} = \alpha_i + \tau_{m(p)} + \gamma_1 \ln L_{ip} + \gamma_2 (\ln L_{ip})^2 + \boldsymbol{\delta}^\top \mathbf{F}_{ip} + \boldsymbol{\kappa}^\top \mathbf{C}_{ip} + \varepsilon_{ip}
+\end{equation*}
+
+\section{Full results}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth, height=7.6cm,
+  xmin=0.9, xmax=2.85, ymin=0.4, ymax=12.6,
+  ytick={1,2,3,4,5,6,7,8,9,10,11,12},
+  yticklabels={Customer highlight, Product update, Event, Meme, Company update, Hiring, Celebration, Personal story, Document or poll, Video, Single image, Carousel},
+  xlabel={Multiplier (95\% CI)},
+  ticklabel style={font=\small}, label style={font=\small},
+  xmajorgrids, grid style={gray!20}
+]
+\draw[gray, dashed] (axis cs:1,0.4) -- (axis cs:1,12.6);
+\draw[gray!60] (axis cs:0.9,8.5) -- (axis cs:2.85,8.5);
+\addplot[only marks, mark=*, mark size=1.8pt, black, error bars/.cd, x dir=both, x explicit]
+coordinates {
+(1.095,1) -= (0.033,0) += (0.034,0)
+(1.097,2) -= (0.028,0) += (0.028,0)
+(1.264,3) -= (0.031,0) += (0.031,0)
+(1.546,4) -= (0.073,0) += (0.076,0)
+(1.688,5) -= (0.048,0) += (0.049,0)
+(1.779,6) -= (0.059,0) += (0.060,0)
+(1.985,7) -= (0.062,0) += (0.065,0)
+(1.990,8) -= (0.062,0) += (0.064,0)
+};
+\addplot[only marks, mark=square*, mark size=1.8pt, red!60!black, error bars/.cd, x dir=both, x explicit]
+coordinates {
+(1.310,9) -= (0.102,0) += (0.111,0)
+(1.721,10) -= (0.060,0) += (0.061,0)
+(1.706,11) -= (0.036,0) += (0.036,0)
+(2.618,12) -= (0.091,0) += (0.093,0)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Images and topics, same author (Table~\ref{tab:within}).}
+\label{fig:coef}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+ & (1) All & (2) Explore & (3) Replicate & (4) Company SE & (5) Comments \\
+\midrule
+Single image & 1.71 [1.67, 1.74] & 1.76 [1.71, 1.82] & 1.66 [1.61, 1.70] & 1.71 [1.66, 1.75] & 1.32 [1.29, 1.35] \\
+Carousel & 2.62 [2.53, 2.71] & 2.69 [2.57, 2.81] & 2.55 [2.42, 2.69] & 2.62 [2.51, 2.73] & 1.76 [1.69, 1.83] \\
+Video & 1.72 [1.66, 1.78] & 1.78 [1.69, 1.88] & 1.66 [1.58, 1.74] & 1.72 [1.65, 1.79] & 1.45 [1.40, 1.51] \\
+Document or poll & 1.31 [1.21, 1.42] & 1.40 [1.27, 1.54] & 1.25 [1.10, 1.41] & 1.31 [1.21, 1.42] & 1.13 [1.04, 1.23] \\
+\midrule
+Personal story & 1.99 [1.93, 2.05] & 2.07 [1.98, 2.17] & 1.92 [1.84, 2.01] & 1.99 [1.89, 2.09] & 1.75 [1.70, 1.81] \\
+Celebration & 1.99 [1.92, 2.05] & 2.00 [1.92, 2.09] & 1.97 [1.88, 2.07] & 1.99 [1.90, 2.07] & 1.62 [1.57, 1.69] \\
+Hiring & 1.78 [1.72, 1.84] & 1.84 [1.76, 1.93] & 1.72 [1.64, 1.80] & 1.78 [1.71, 1.86] & 1.40 [1.34, 1.45] \\
+Company update & 1.69 [1.64, 1.74] & 1.69 [1.62, 1.76] & 1.69 [1.62, 1.76] & 1.69 [1.63, 1.75] & 1.29 [1.25, 1.32] \\
+Meme & 1.55 [1.47, 1.62] & 1.52 [1.44, 1.61] & 1.56 [1.45, 1.68] & 1.55 [1.47, 1.62] & 1.49 [1.43, 1.56] \\
+Event & 1.26 [1.23, 1.30] & 1.27 [1.22, 1.31] & 1.26 [1.22, 1.31] & 1.26 [1.23, 1.30] & 0.96 [0.94, 0.98] \\
+Product update & 1.10 [1.07, 1.13] & 1.10 [1.06, 1.14] & 1.10 [1.06, 1.14] & 1.10 [1.06, 1.13] & 0.97 [0.94, 0.99] \\
+Customer highlight & 1.10 [1.06, 1.13] & 1.09 [1.04, 1.13] & 1.11 [1.06, 1.16] & 1.10 [1.06, 1.14] & 0.88 [0.85, 0.91] \\
+\midrule
+Posts & 140,085 & 67,703 & 72,382 & 140,085 & 140,085 \\
+Clusters & 2,505 authors & 1,209 & 1,301 & 814 companies & 2,505 \\
+\bottomrule
+\end{tabular}
+\caption{Same author. Ref: text-only; industry insight. Col. 5: comments.}
+\label{tab:within}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Base & + Tracked & Explore & Replicate & $\geq$8 tracked & + Any posters \\
+\midrule
+2--3 regular posters & 3.50 & 3.06 & 2.87 & 3.21 & 2.56 & 2.07 \\
+ & [3.00, 4.10] & [2.59, 3.62] & [2.25, 3.67] & [2.57, 4.02] & [1.98, 3.32] & [1.73, 2.48] \\
+4+ regular posters & 5.37 & 3.88 & 3.96 & 3.64 & 4.51 & 2.00 \\
+ & [4.41, 6.54] & [3.07, 4.92] & [2.89, 5.42] & [2.52, 5.24] & [3.50, 5.82] & [1.55, 2.57] \\
+Log page followers & 1.54 & 1.47 & 1.45 & 1.53 & 1.16 & 1.51 \\
+\midrule
+Companies & 1,164 & 1,164 & 577 & 587 & 389 & 1,164 \\
+\bottomrule
+\end{tabular}
+\caption{Company level. Ref: 0--1 regular posters.}
+\label{tab:h1}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\linewidth, height=5.4cm,
+  xmin=0.5, xmax=4.5, ymin=0.7, ymax=1.03,
+  xtick={1,2,3,4}, xticklabels={1,2,3,4+},
+  xlabel={Posts by the same person that week},
+  ylabel={Reactions per post (vs.\ 1-post week)},
+  ticklabel style={font=\small}, label style={font=\small},
+  ymajorgrids, grid style={gray!20}
+]
+\addplot[black, thick, mark=*, mark size=1.8pt, error bars/.cd, y dir=both, y explicit]
+coordinates {(1,1) (2,0.893) -= (0,0.014) += (0,0.013) (3,0.825) -= (0,0.015) += (0,0.017) (4,0.757) -= (0,0.019) += (0,0.020)};
+\end{axis}
+\end{tikzpicture}
+\caption{Cadence, same person (Table~\ref{tab:h2}).}
+\label{fig:cad}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Per post} & \multicolumn{2}{c}{Weekly total} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Posts that week & Explore & Replicate & Explore & Replicate \\
+\midrule
+2 & 0.89 [0.87, 0.91] & 0.89 [0.88, 0.91] & 1.99 [1.94, 2.04] & 1.99 [1.95, 2.04] \\
+3 & 0.80 [0.78, 0.83] & 0.85 [0.83, 0.87] & 2.84 [2.75, 2.93] & 2.95 [2.86, 3.04] \\
+4+ & 0.75 [0.73, 0.78] & 0.76 [0.73, 0.79] & 4.36 [4.18, 4.55] & 4.34 [4.16, 4.53] \\
+\midrule
+Person-weeks & 35,477 & 36,061 & 35,477 & 36,061 \\
+\bottomrule
+\end{tabular}
+\caption{Cadence vs one-post weeks. Person-weeks: 39,049 / 16,492 / 7,675 / 8,322 at 1 / 2 / 3 / 4+.}
+\label{tab:h2}
+\end{table}
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{10}
+\bibitem[Cameron and Miller(2015)]{cameron2015practitioner}
+A.~C. Cameron and D.~L. Miller. A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources}, 50(2):317--372, 2015.
+\bibitem[Guimar{\~a}es and Portugal(2010)]{guimaraes2010simple}
+P.~Guimar{\~a}es and P.~Portugal. A simple feasible procedure to fit models with high-dimensional fixed effects. \emph{The Stata Journal}, 10(4):628--649, 2010.
+\bibitem[Lee(2026)]{lee2026distribution}
+N.~Lee. The distribution of {LinkedIn} engagement: A study of {Y Combinator} founders. Imagine AI Research, 2026. \url{https://useimagine.ai/blog/the-distribution-of-linkedin-engagement}.
+\bibitem[Xu(2021)]{xu2021strong}
+M.~Xu. Strong evidence is common. LessWrong, 2021. \url{https://www.lesswrong.com/posts/JD7fwtRQ27yc8NoqS/strong-evidence-is-common}.
+\bibitem[Yang(2026)]{yang2026habits}
+S.~Yang. 4 habits of {B2B} companies that win on {LinkedIn}: A study of over 1,000 {B2B} companies. Imagine AI Research, October 2026. \url{https://useimagine.ai/blog/four-habits-b2b-linkedin}.
+\end{thebibliography}
+
+\end{document}
