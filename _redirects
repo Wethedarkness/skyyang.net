@@ -6,3 +6,6 @@
 /people/ / 301
 /education / 301
 /education/ / 301
+/resume /  301
+/resume/ /  301
+/resume/* /  301
