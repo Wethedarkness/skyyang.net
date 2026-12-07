@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+
+\title{\textbf{The Disappearing Em Dash:\\Punctuation Avoidance and Engagement in B2B LinkedIn Writing}}
+\author{Sky Yang\\[2pt]\small Imagine AI, San Francisco\\\small\texttt{sky@imagineai.me}}
+\date{\small Working paper, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent During 2025 the em dash (\textemdash) became a widely repeated folk signal that a piece of text was written by a large language model, and professional writers began to report removing it from their posts. We measure this shift and its consequences in 359{,}298 original LinkedIn posts written by 44{,}299 people at 1{,}399 business-to-business (B2B) companies between January 2025 and November 2026. In a fixed cohort of 1{,}231 people observed in both periods, the share of posts containing an em dash fell from 21.9\% in the second quarter of 2025 to 3.5\% in the fourth quarter of 2026; 64.7\% of the cohort's early em dash users stopped using it entirely. The decline was not a substitution: spaced hyphens and en dashes also fell, and fell most among the people who abandoned the em dash. Building on the log-normal model of per-account engagement in \citet{lee2026distribution}, we then ask whether the em dash affected reactions. Within an author, posts with an em dash receive 0.24 standard deviations more log reactions than the same author's other posts, but this premium disappears once post length, media format, content category and calendar month are held fixed (multiplier $1.009$, 95\% CI $[0.981, 1.039]$). The null replicates in a held-out half of authors, holds in both years, and holds for comments. People who stopped using the em dash saw no change in engagement relative to people who never used it ($0.997\times$, 95\% CI $[0.93, 1.10]$). The em dash vanished from B2B LinkedIn without readers rewarding or punishing it.
+\end{abstract}
+
+\section{Introduction}
+
+Large language models have measurable stylistic fingerprints. Studies of scientific writing find sharp post-2022 increases in words such as \emph{delve} and \emph{intricate} that track the diffusion of ChatGPT \citep{liang2024mapping, kobak2025delving}. Among practitioners, the most frequently cited fingerprint is typographic: the em dash. By mid-2025 it was common to read that an em dash ``gives away'' AI-generated text, and many professionals said they had deleted em dashes from their own writing to avoid being misread.
+
+Such folk heuristics matter even when they are wrong. Readers judge authorship from cues that are unreliable \citep{jakesch2023human}, and if writers believe a cue is penalised they may change how they write regardless of whether any penalty exists. This paper asks two questions about the em dash on LinkedIn, the dominant professional network and an increasingly important channel for B2B companies:
+\begin{enumerate}
+  \item[\textbf{RQ1}] Did professional writers actually stop using the em dash, and was the change a behavioural shift by the same people or an artefact of who is in the sample?
+  \item[\textbf{RQ2}] Did posts containing an em dash receive different engagement from the author's other posts, and did people who abandoned it gain anything?
+\end{enumerate}
+
+The second question is easy to answer badly. LinkedIn engagement is highly skewed and varies by orders of magnitude between accounts, so raw comparisons across posts mostly measure \emph{who} posted rather than \emph{what} was posted \citep{lee2026distribution}. We therefore adopt the framework of \citet{lee2026distribution}, which models each account's reactions as log-normal, $X_i \sim \mathrm{LN}(\mu_i, \sigma_i^2)$, and judges posts only against their own account. We extend it with a two-way fixed-effects regression that absorbs author and month, and we follow Lee's practice of exploring on one half of the data and replicating on the other.
+
+We find a large, genuine behavioural decline (RQ1) and no engagement effect in either direction (RQ2). A naive within-author comparison would have reported a sizeable em dash \emph{premium}; it is fully explained by the fact that posts with an em dash are nearly twice as long and differ in format and topic. This is a cautionary example of how an uncontrolled engagement statistic can produce confident and wrong advice.
+
+\section{Related work}
+
+\paragraph{Engagement distributions.} Popularity of online content is heavy-tailed and approximately log-normal \citep{szabo2010predicting}. \citet{lee2026distribution} showed that, for 614 Y Combinator founders, each individual account's post reactions are close to log-normal, that standardised log reactions track a standard normal with slight positive skew, and that fitted parameters replicate across two cohorts (median $\hat\mu_i = 3.89$, i.e.\ 49 reactions; median $\hat\sigma_i = 0.74$, a $2.1\times$ spread). That paper also established methodological defaults we adopt: original posts only, personal accounts only, reactions as the metric, and at least 18 posts per account for per-account estimates. \citet{yang2026habits} applied the same framework to 1{,}051 B2B companies to describe company-level posting habits.
+
+\paragraph{Stylistic markers of machine text.} \citet{liang2024mapping} and \citet{kobak2025delving} estimate the prevalence of LLM-assisted writing from excess word frequencies in scientific abstracts. \citet{jakesch2023human} show that people's heuristics for detecting AI-written self-presentations are systematically flawed and exploitable. We study the reverse direction: how writers respond to a widely shared heuristic, and whether the audience behaves as the heuristic implies.
+
+\section{Data}
+
+\paragraph{Source.} Data come from the Imagine AI benchmark (\href{https://benchmark.useimagine.ai}{benchmark.useimagine.ai}), which tracks public LinkedIn posts by founders, executives and employees of B2B companies, together with company pages. Posts carry the public reaction count (all reaction types), the comment count, a media format and a content category assigned by an LLM classifier (about 88\% agreement with human labels on a 306-post gold set). Data were read on December 5, 2026.
+
+\paragraph{Sample.} Following \citet{lee2026distribution}, we keep original posts by personal accounts and exclude reposts, company pages, posts flagged as junk and posts with no text. The window runs from January 1, 2025 to November 20, 2026, so every post had at least 14 days for reactions to accrue. The corpus contains 359{,}298 posts by 44{,}299 people at 1{,}399 companies.
+
+\paragraph{Coverage changes.} Benchmark coverage expanded sharply in the second half of 2026: the number of distinct authors posting per month rose from about 2{,}800 in June 2026 to 28{,}152 in October 2026. Corpus-wide shares therefore mix behavioural change with changes in who is tracked. This motivates the fixed-cohort design in Section~\ref{sec:methods}.
+
+\paragraph{Measures.} A post \emph{contains an em dash} if its text includes the character U+2014 anywhere. As comparison punctuation we record a spaced en dash (\,--\,) and a spaced hyphen (\,-\,), the usual keyboard substitutes. Engagement is measured as $y = \ln(1 + \text{reactions})$; using $\ln(\text{reactions})$ on posts with at least one reaction gives the same conclusions (Table~\ref{tab:fe}).
+
+\paragraph{Comparison with the YC baseline.} In the engagement sample (4{,}773 authors with at least 18 posts), the median account has $\hat\mu_i = 3.07$ (about 21 reactions) and $\hat\sigma_i = 0.85$; the 75th and 90th percentiles of $\hat\mu_i$ are 3.80 and 4.42. Accounts here are less engaged and somewhat more variable than YC founders in \citet{lee2026distribution}, as expected for a broader population of employees and executives.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Adoption (RQ1)}
+We report the monthly share of posts containing an em dash in the full corpus, and then in a \emph{fixed cohort}: people with at least three posts in April to June 2025 (``early'') and at least three posts between July 1 and November 20, 2026 (``late''). The cohort has 1{,}231 people at 548 companies, with 10{,}838 early and 16{,}418 late posts. For each person we compute the share of posts with an em dash in each period and test the paired change with a Wilcoxon signed-rank test; confidence intervals are percentile bootstraps over people (2{,}000 resamples). We also classify early users (any em dash in the early period) by whether they used one at all in the late period.
+
+\subsection{Engagement (RQ2)}
+\paragraph{Within-account standardisation.} For each author $i$ with at least 18 posts we estimate $\hat\mu_i$ and $\hat\sigma_i$ from $y$, standardise each post as $z_{ip} = (y_{ip} - \hat\mu_i)/\hat\sigma_i$, and compare mean $z$ for posts with and without an em dash. For the 2{,}097 authors with at least three posts of each kind, we compute the per-author difference $d_i = \bar z_i^{\,\text{dash}} - \bar z_i^{\,\text{no dash}}$.
+
+\paragraph{Fixed-effects model.} The standardised comparison removes author differences but not differences between kinds of posts. We estimate
+\begin{equation}
+y_{ip} = \alpha_i + \tau_{m(p)} + \beta\,\mathrm{Dash}_{ip} + \gamma_1 \ln L_{ip} + \gamma_2 (\ln L_{ip})^2 + \boldsymbol{\delta}^\top \mathbf{F}_{ip} + \boldsymbol{\kappa}^\top \mathbf{C}_{ip} + \varepsilon_{ip},
+\end{equation}
+where $\alpha_i$ are author fixed effects, $\tau_m$ calendar-month fixed effects, $L$ the character length, $\mathbf{F}$ media-format indicators (image, video, carousel, document; text only as reference) and $\mathbf{C}$ content-category indicators (eight categories; industry insight as reference). Because $y$ is in logs, $e^{\beta}$ is the multiplicative change in $(1+\text{reactions})$ for an otherwise similar post by the same author in the same month. Fixed effects are absorbed by alternating projections \citep{guimaraes2010simple}; standard errors are clustered by author \citep{cameron2015practitioner}.
+
+\paragraph{Hold-out replication.} As in \citet{lee2026distribution}, we split authors into two halves using their identifier, treat one half as exploration and the other as replication, and report both.
+
+\paragraph{Did quitting help?} In the fixed cohort we compare the change in mean log reactions from the early to the late period for three groups: early users who quit, early users who continued, and people who never used an em dash early. This is a difference-in-differences comparison without a causal design and is reported as descriptive evidence.
+
+\section{Results}
+
+\subsection{The em dash declined, and the same people stopped using it}
+
+Figure~\ref{fig:trend} shows the share of posts with an em dash. In the full corpus it peaked at 23.2\% in April 2025 and fell to 5.5\% in November 2026. The fixed cohort shows the same shape without the coverage expansion: 21.9\% of posts in Q2 2025, 12.8\% in Q4 2025, 10.0\% in Q2 2026 and 3.5\% in Q4 2026 (to November 20).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\linewidth, height=6.2cm,
+  xmin=0.5, xmax=23.5, ymin=0, ymax=25,
+  xtick={1,4,7,10,13,16,19,22},
+  xticklabels={Jan 25,Apr 25,Jul 25,Oct 25,Jan 26,Apr 26,Jul 26,Oct 26},
+  ylabel={Posts with an em dash (\%)},
+  ticklabel style={font=\small}, label style={font=\small},
+  legend style={font=\small, draw=none, at={(0.98,0.97)}, anchor=north east},
+  ymajorgrids, grid style={gray!20}
+]
+\addplot[black, thick, mark=*, mark size=1.2pt] coordinates {
+(1,15.75)(2,19.14)(3,19.33)(4,23.15)(5,21.79)(6,20.22)(7,18.84)(8,15.32)(9,14.35)(10,14.74)(11,12.72)(12,12.36)(13,11.75)(14,11.47)(15,11.56)(16,11.25)(17,10.60)(18,8.84)(19,8.67)(20,8.34)(21,7.99)(22,6.46)(23,5.51)};
+\addlegendentry{All posts (monthly)}
+\addplot[red!60!black, thick, dashed, mark=square*, mark size=1.6pt] coordinates {
+(2,18.82)(5,21.90)(8,16.02)(11,12.77)(14,11.63)(17,9.96)(20,6.68)(22.5,3.47)};
+\addlegendentry{Fixed cohort, 1,231 people (quarterly)}
+\addplot[gray, thin, mark=none] coordinates {
+(1,14.11)(2,14.89)(3,13.62)(4,14.46)(5,15.99)(6,16.44)(7,15.31)(8,15.97)(9,15.84)(10,15.72)(11,14.51)(12,13.39)(13,13.27)(14,14.13)(15,13.14)(16,13.02)(17,13.01)(18,12.43)(19,11.63)(20,10.68)(21,9.69)(22,7.56)(23,6.95)};
+\addlegendentry{All posts: spaced hyphen}
+\end{axis}
+\end{tikzpicture}
+\caption{Share of original posts containing an em dash, January 2025 to November 2026. The cohort series uses only people with at least three posts in both Q2 2025 and July to November 2026, so it is not affected by the expansion of benchmark coverage in late 2026. The spaced hyphen, the usual keyboard substitute, did not rise.}
+\label{fig:trend}
+\end{figure}
+
+At the person level the change is broad (Table~\ref{tab:cohort}). The average person's em dash rate fell from 21.3\% to 5.8\% of posts, a paired change of $-15.5$ percentage points (95\% CI $[-16.4, -14.1]$; Wilcoxon $z = -17.6$, $p < 10^{-10}$). Rates fell for 51.1\% of the cohort and rose for 14.2\%; the rest never used one. Of 682 early users, 441 (64.7\%) used no em dash at all in the late period. The 211 heaviest users, who put an em dash in at least half of their early posts, went from 70.3\% to 7.3\%. Movement in the other direction was small: 22.8\% of early non-users used an em dash at least once later.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+ & Q2 2025 & Jul--Nov 2026 \\
+\midrule
+Posts with an em dash, mean of per-person rates & 21.3\% & 5.8\% \\
+Posts with a spaced hyphen & 14.7\% & 11.2\% \\
+Posts with a spaced en dash & 3.4\% & 1.1\% \\
+Mean post length (characters) & 627 & 728 \\
+\midrule
+Early em dash users & \multicolumn{2}{r}{682} \\
+\quad of whom used none in the late period & \multicolumn{2}{r}{441 (64.7\%)} \\
+Heavy early users ($\geq$50\% of posts) & \multicolumn{2}{r}{211; rate 70.3\% $\to$ 7.3\%} \\
+Early non-users who later used one & \multicolumn{2}{r}{125 of 549 (22.8\%)} \\
+\bottomrule
+\end{tabular}
+\caption{Fixed cohort of 1,231 people at 548 companies.}
+\label{tab:cohort}
+\end{table}
+
+\paragraph{No substitution.} If writers had simply replaced the em dash with a keyboard dash, spaced hyphens and en dashes should have risen among those who quit. They fell instead. Among quitters, the combined spaced-hyphen and en-dash rate fell by 9.0 points (95\% CI $[-12.6, -7.6]$), compared with 4.1 points among people who never used an em dash (95\% CI $[-6.7, -2.2]$); the difference is $-4.9$ points (95\% CI $[-9.9, -1.9]$). Writers who abandoned the em dash moved away from dash-style asides in general, while their posts became longer. The data cannot say whether this reflects rewriting by hand, different prompting of writing tools, or less reliance on them.
+
+\subsection{The em dash had no effect on engagement}
+
+\paragraph{The naive premium.} In the 4{,}773-author engagement sample, posts with an em dash have mean standardised log reactions of $+0.148$ against $-0.017$ for other posts. Among the 2{,}097 authors with at least three posts of each kind, the mean per-author difference is $d = 0.243$ standard deviations (95\% CI $[0.233, 0.258]$), positive for 66.9\% of authors. The pattern is nearly identical in the exploration half ($0.225$, $[0.199, 0.244]$) and the replication half ($0.259$, $[0.243, 0.286]$). Taken at face value this would suggest that the em dash \emph{helps}.
+
+\paragraph{The premium is composition.} Posts with an em dash are very different posts. Their median length is 955 characters against 507, and they are more often carousels and less often memes. Length alone is a strong within-author predictor of reactions. Table~\ref{tab:fe} shows the fixed-effects estimates. With only author and month effects, an em dash is associated with $1.19\times$ the reactions (column 1). Adding length, format and category reduces this to $1.009\times$ (95\% CI $[0.981, 1.039]$, $p = 0.53$; column 2). The estimate is $1.018\times$ in the exploration half and $1.000\times$ in the replication half, with confidence intervals that exclude effects larger than about $\pm 4$--$7\%$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & No controls & Full & Explore & Replicate & Reactions $>0$ & Comments \\
+\midrule
+Em dash, $e^{\hat\beta}$ & 1.191 & 1.009 & 1.018 & 1.000 & 1.008 & 0.994 \\
+95\% CI & [1.157, 1.226] & [0.981, 1.039] & [0.966, 1.074] & [0.977, 1.023] & [0.979, 1.038] & [0.970, 1.018] \\
+$p$ & $<0.001$ & 0.53 & 0.50 & 0.98 & 0.58 & 0.60 \\
+\midrule
+Controls & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Posts & 257,801 & 257,801 & 126,774 & 131,027 & 237,190 & 257,801 \\
+Authors & 4,773 & 4,773 & 2,394 & 2,379 & 4,765 & 4,773 \\
+\bottomrule
+\end{tabular}
+\caption{Two-way fixed-effects estimates of the em dash coefficient. All models include author and calendar-month fixed effects; ``controls'' are log length and its square, media format and content category. Outcome is $\ln(1+\text{reactions})$ except column 5 ($\ln$ reactions, posts with at least one reaction) and column 6 ($\ln(1+\text{comments})$). Standard errors clustered by author.}
+\label{tab:fe}
+\end{table}
+
+\paragraph{Robustness.} Figure~\ref{fig:coef} collects further specifications. The coefficient is $1.016\times$ for posts in 2025 and $1.005\times$ in 2026, so no penalty emerged as the em dash became stigmatised. Restricting to posts before July 2026, before the coverage expansion, gives $0.995\times$ ($[0.976, 1.016]$, 2{,}985 authors). Posts with one, two, or three or more em dashes are statistically indistinguishable from posts with none ($1.002$, $1.011$, $1.028$). The control coefficients behave as expected, which suggests the model has power to detect effects of ordinary size: carousels receive $2.49\times$ and images $1.66\times$ the reactions of text-only posts by the same author, and personal stories $1.85\times$ those of industry commentary (Appendix Table~\ref{tab:full}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth, height=6.4cm,
+  xmin=0.93, xmax=1.24, ymin=0.4, ymax=9.6,
+  ytick={1,2,3,4,5,6,7,8,9},
+  yticklabels={Three or more em dashes, Two em dashes, One em dash, Posts before Jul 2026, Posts in 2026, Posts in 2025, Replication half, Exploration half, No controls},
+  xlabel={Multiplier on $1+$reactions (95\% CI)},
+  ticklabel style={font=\small}, label style={font=\small},
+  xmajorgrids, grid style={gray!20}
+]
+\draw[gray, dashed] (axis cs:1,0.4) -- (axis cs:1,9.6);
+\addplot[only marks, mark=*, mark size=1.8pt, black, error bars/.cd, x dir=both, x explicit]
+coordinates {
+(1.028,1) -= (0.045,0) += (0.046,0)
+(1.011,2) -= (0.041,0) += (0.043,0)
+(1.002,3) -= (0.024,0) += (0.024,0)
+(0.995,4) -= (0.019,0) += (0.021,0)
+(1.005,5) -= (0.041,0) += (0.043,0)
+(1.016,6) -= (0.027,0) += (0.029,0)
+(1.000,7) -= (0.023,0) += (0.023,0)
+(1.018,8) -= (0.052,0) += (0.056,0)
+};
+\addplot[only marks, mark=square*, mark size=1.8pt, red!60!black, error bars/.cd, x dir=both, x explicit]
+coordinates {(1.191,9) -= (0.034,0) += (0.035,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Em dash coefficient across specifications. Every model includes author and month fixed effects; all but the top row also control for length, format and category. Only the uncontrolled estimate departs from 1.}
+\label{fig:coef}
+\end{figure}
+
+\paragraph{Quitting did not help.} Engagement declined for everyone in the fixed cohort between the two periods: mean log reactions fell by 0.177 for quitters, 0.143 for continuing users and 0.175 for people who never used an em dash (multipliers of $0.84$, $0.87$ and $0.84$). Relative to never-users, quitters' change is $0.997\times$ (95\% CI $[0.93, 1.10]$); relative to continuing users it is $0.966\times$ ($[0.86, 1.12]$). Giving up the em dash bought nothing measurable.
+
+\section{Discussion}
+
+The em dash went from appearing in more than a fifth of B2B LinkedIn posts to fewer than one in twenty-five within about eighteen months, and the change happened inside the same people's writing rather than through turnover in the sample. We find no evidence that the audience cared. Within an author, an em dash neither raised nor lowered reactions or comments once the kind of post was held fixed, the null is precise enough to rule out effects of more than a few percent, and those who abandoned the mark saw no relative gain.
+
+Two readings are consistent with these facts. One is that the stigma is a writer-side belief: professionals expected readers to discount text that looked machine-written and pre-emptively changed their style, while readers, who scroll quickly and react mostly to who posted and what the post is about, did not respond to punctuation. The other is that the em dash was a marker of a broader writing process, and what changed was the process. The simultaneous fall in other dash forms and the rise in post length fit the second reading at least as well as a simple find-and-replace. Distinguishing the two would require data on how posts were produced, which public engagement data cannot provide.
+
+Methodologically, the study illustrates the point that motivated \citet{lee2026distribution}. Even after removing differences between authors, the uncontrolled estimate implied a robust $19\%$ em dash premium that replicated across halves of the data. Replication guards against noise, not against confounding. Claims about what ``works'' on LinkedIn should be checked against the characteristics that travel with the feature being studied, length above all.
+
+\section{Limitations}
+
+The design is observational: the em dash is chosen by the writer, and unmeasured features of posts that carry it could mask a true effect in either direction. The presence of an em dash does not identify machine-written text, and we make no claim about how any post was produced. Reactions are a coarse measure; impressions are not public, so we cannot separate distribution by the feed from response by readers. The benchmark over-represents technology and B2B software companies and English-language accounts. Content categories come from an automated classifier with roughly 88\% agreement with human labels. The quarter labelled Q4 2026 covers October 1 to November 20 only. Finally, the general decline in reactions over the period, seen in all three cohort groups, has no single explanation here; it may reflect platform changes, audience saturation, or account ageing.
+
+\section*{Acknowledgements}
+This paper builds directly on Neo Lee's study of LinkedIn engagement distributions and on the Imagine AI benchmark. I thank Neo Lee for the framework this work extends.
+
+\section*{Data and code}
+Analyses use the Imagine AI benchmark as read on December 5, 2026. Post-level data cannot be redistributed; aggregate tables and analysis code are available from the author on request.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{9}
+\bibitem[Cameron and Miller(2015)]{cameron2015practitioner}
+A.~C. Cameron and D.~L. Miller. A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources}, 50(2):317--372, 2015.
+\bibitem[Guimar{\~a}es and Portugal(2010)]{guimaraes2010simple}
+P.~Guimar{\~a}es and P.~Portugal. A simple feasible procedure to fit models with high-dimensional fixed effects. \emph{The Stata Journal}, 10(4):628--649, 2010.
+\bibitem[Jakesch et~al.(2023)]{jakesch2023human}
+M.~Jakesch, J.~T. Hancock, and M.~Naaman. Human heuristics for {AI}-generated language are flawed. \emph{Proceedings of the National Academy of Sciences}, 120(11):e2208839120, 2023.
+\bibitem[Kobak et~al.(2025)]{kobak2025delving}
+D.~Kobak, R.~Gonz{\'a}lez-M{\'a}rquez, E.-{\'A}. Horv{\'a}t, and J.~Lause. Delving into {LLM}-assisted writing in biomedical publications through excess vocabulary. \emph{Science Advances}, 11(27), 2025.
+\bibitem[Lee(2026)]{lee2026distribution}
+N.~Lee. The distribution of {LinkedIn} engagement: A study of {Y Combinator} founders. Imagine AI Research, August 2026. \url{https://useimagine.ai/blog/the-distribution-of-linkedin-engagement}.
+\bibitem[Liang et~al.(2024)]{liang2024mapping}
+W.~Liang, Y.~Zhang, Z.~Wu, H.~Lepp, W.~Ji, X.~Zhao, H.~Cao, S.~Liu, S.~He, Z.~Huang, D.~Yang, C.~Potts, C.~D. Manning, and J.~Y. Zou. Mapping the increasing use of {LLMs} in scientific papers. \emph{arXiv preprint arXiv:2404.01268}, 2024.
+\bibitem[Szabo and Huberman(2010)]{szabo2010predicting}
+G.~Szabo and B.~A. Huberman. Predicting the popularity of online content. \emph{Communications of the ACM}, 53(8):80--88, 2010.
+\bibitem[Yang(2026)]{yang2026habits}
+S.~Yang. 4 habits of {B2B} companies that win on {LinkedIn}: A study of over 1,000 {B2B} companies. Imagine AI Research, October 2026. \url{https://useimagine.ai/blog/four-habits-b2b-linkedin}.
+\end{thebibliography}
+
+\appendix
+\section{Full model}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Variable & $\hat\beta$ & SE & $e^{\hat\beta}$ \\
+\midrule
+Em dash & 0.009 & 0.015 & 1.009 \\
+$\ln$ length & 0.058 & 0.018 & 1.059 \\
+$(\ln$ length$)^2$ & 0.015 & 0.002 & 1.015 \\
+Carousel & 0.912 & 0.014 & 2.489 \\
+Image & 0.505 & 0.010 & 1.658 \\
+Video & 0.485 & 0.016 & 1.624 \\
+Document or poll & 0.254 & 0.027 & 1.289 \\
+Personal story & 0.615 & 0.012 & 1.850 \\
+Celebratory & 0.513 & 0.013 & 1.670 \\
+Hiring & 0.472 & 0.017 & 1.602 \\
+Company update & 0.464 & 0.012 & 1.590 \\
+Meme & 0.458 & 0.022 & 1.580 \\
+Event & 0.208 & 0.011 & 1.231 \\
+Product update & 0.042 & 0.011 & 1.043 \\
+Customer highlight & 0.034 & 0.013 & 1.035 \\
+\midrule
+\multicolumn{4}{l}{257,801 posts; 4,773 author and 23 month fixed effects; SEs clustered by author.}\\
+\multicolumn{4}{l}{References: text-only format; industry-insight category.}\\
+\bottomrule
+\end{tabular}
+\caption{Full estimates for Table~\ref{tab:fe}, column 2.}
+\label{tab:full}
+\end{table}
+
+\end{document}
