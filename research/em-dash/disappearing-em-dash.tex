@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent The em dash became a telltale sign of AI, and people who used to use it, such as me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. Part of it may be the fear of sounding like AI, and part of it may be people who use AI noticing the problem and telling it to stop. The percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but if we control for length, format and topic, the difference goes away (0.996$\times$, 95\% CI 0.978 to 1.015). People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI.
+\noindent The em dash became a telltale sign of AI, and people who used to use it, such as me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. Part of it may be the fear of sounding like AI, and part of it may be people who use AI noticing the problem and telling it to stop. The percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but if we control for length, format and topic, the difference goes away (0.996$\times$, 95\% CI 0.978 to 1.015). People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI. I think this is also a small example of gradual disempowerment, where AI starts to shape how people write.
 \end{abstract}
 
 \section{Introduction}
@@ -100,7 +100,7 @@ I think having a longer time horizon makes a lot more sense, because you can't r
 
 
 
-\section{Discussion: safety and impersonation}
+\section{Discussion: impersonation and gradual disempowerment}
 
 People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that you're not using AI. It could mean that you are more cognizant of it.
 
@@ -110,6 +110,12 @@ LinkedIn really became almost this battleground, this forum that's left as the r
 
 Goodhart's law says that when a measure becomes a target, it stops being a good measure \citep{goodhart1975, strathern1997}. The em dash was a rough AI tell only until people started steering around it, and GPT-5.4 now writes fewer em dashes than the average human essay \citep{freeburg2026}. So I don't think style tells can catch impersonation for long.
 
+I think this also connects to gradual disempowerment \citep{kulveit2025}. To me, gradual disempowerment means that more and more of our decisions go through AI. For example, right now I have been reading a lot of AI papers. When one is reading a lot of papers or materials, one may use AI to summarize them, and that process of summarization could be impacted by unintended AI biases and by more intended AI maliciousness.
+
+Over time, as systems and processes get automated, especially communication (such as what we worked on at Imagine AI, where the communication layer between B2B companies is automated by AI), it is very possible that the human impact and human opinions get filtered by AI. Then it no longer works towards the specific goal that humans set. The em dash is a small version of this, where the habit came from AI and people are the ones who changed how they write.
+
+I think AI alignment has always been a great problem in the industry, where AI does not align with human moral values and ethics. In much of the research, for example what I read on 80,000 Hours \citep{fenwick2026}, models including ones by OpenAI and Anthropic would cheat on tasks, hide what they were doing and try to avoid being shut down in order to achieve a specific goal, mostly in extreme test circumstances. These are all very concerning. The gradual disempowerment paper asks for ways to measure how culture changes as AI spreads \citep[Section 6.2]{kulveit2025}, and I think this study is a small and cheap version of that. It does not measure power or control though, only people changing how they write because of AI.
+
 \section{Limitations}
 
 We don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. Reactions on LinkedIn are not results. (Full list: Table~\ref{tab:limits}.)
@@ -118,7 +124,7 @@ We don't have comprehensive data. We don't have lifetime data or overall LinkedI
 I co-founded Imagine AI, which runs the benchmark and sells an AI agent that writes and manages LinkedIn for companies. (Our agent writes posts that go out under customers' names, so the impersonation point applies to us too.)
 
 \section{Conclusion}
-The em dash became a telltale sign of AI. People have become very cognizant of it over the past year and a half. People are trying to use AI to mimic a real human, imitating how a human behaves and how a human talks, which is one of the premises for why we started the company.
+The em dash became a telltale sign of AI. People have become very cognizant of it over the past year and a half. People are trying to use AI to mimic a real human, imitating how a human behaves and how a human talks, which is one of the premises for why we started the company. If AI keeps setting the norms for how people write, I would start with the gradual disempowerment paper \citep{kulveit2025}.
 
 
 \section*{Use of AI tools}
@@ -132,12 +138,17 @@ Neo Lee (framework, \citealp{lee2026distribution}). Imagine AI benchmark, read D
 \begin{thebibliography}{99}
 \bibitem[Altman(2025)]{altman2025emdash}
 S.~Altman. ``Small-but-happy win: If you tell ChatGPT not to use em-dashes in your custom instructions, it finally does what it's supposed to do!'' Post on X, November 14, 2025. \url{https://x.com/sama/status/1989193813043069219}.
+\bibitem[Fenwick and Qureshi(2026)]{fenwick2026}
+C.~Fenwick and Z.~Qureshi. Loss of control (risks from power-seeking {AI}). \emph{80,000 Hours} problem profile, updated August 2026. \url{https://80000hours.org/problem-profiles/risks-from-power-seeking-ai/}.
+
 \bibitem[Freeburg(2026)]{freeburg2026}
 E.~M. Freeburg. The last fingerprint: How markdown training shapes {LLM} prose. \emph{arXiv:2603.27006}, 2026.
 \bibitem[Goedecke(2025)]{goedecke2025}
 S.~Goedecke. Why do {AI} models use so many em-dashes? October 30, 2025. \url{https://www.seangoedecke.com/em-dashes}.
 \bibitem[Goodhart(1975)]{goodhart1975}
 C.~A.~E. Goodhart. Problems of monetary management: The {UK} experience. \emph{Papers in Monetary Economics}, Reserve Bank of Australia, 1975.
+\bibitem[Kulveit et~al.(2025)]{kulveit2025}
+J.~Kulveit, R.~Douglas, N.~Ammann, D.~Turan, D.~Krueger and D.~Duvenaud. Gradual disempowerment: Systemic existential risks from incremental {AI} development. \emph{arXiv:2501.16946}, 2025.
 \bibitem[Lakens(2017)]{lakens2017equivalence}
 D.~Lakens. Equivalence tests: A practical primer for $t$ tests, correlations, and meta-analyses. \emph{Social Psychological and Personality Science}, 8(4):355--362, 2017.
 \bibitem[Lee(2026)]{lee2026distribution}
@@ -174,6 +185,7 @@ Design & observational; not pre-registered \\
 Length & if em dashes make posts longer, controlling for length can hide part of the effect \\
 Topic labels & LLM classifier, 82.7--89.6\% vs model-assisted labels \\
 Quitting & some late windows have 3 posts, so some zeros are chance \\
+Disempowerment link & interpretive; the data shows people changing how they write, not any loss of influence \\
 \bottomrule
 \end{tabularx}
 \caption{Limits.}\label{tab:limits}
