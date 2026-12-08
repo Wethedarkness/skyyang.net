@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Physical AI safety · Sky Yang</title>
+  <meta name="description" content="What I am reading on physical AI safety">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#1a1a1a; --muted:#555; --faint:#969696; --line:rgba(0,0,0,.09); }
+    * { box-sizing:border-box; }
+    html { background:#fff; color:var(--ink); font-family:"TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; line-height:1.5; -webkit-text-size-adjust:100%; color-scheme:light; }
+    body { margin:0; font-size:17px; -webkit-font-smoothing:antialiased; }
+    main { max-width:40rem; margin:6rem auto 4rem; padding:0 1.5rem; }
+    .title { text-align:center; margin-bottom:2.2rem; }
+    .ref .why { display:block; font-size:.9rem; color:var(--muted); margin-top:.15rem; }
+    .title h1 { font-size:1.45rem; font-weight:700; margin:0 0 .9rem; line-height:1.3; }
+    .title .author { font-size:1.1rem; margin:0 0 .25rem; }
+    .title .date { font-size:.88rem; margin:0; }
+    .title .files { font-size:.88rem; margin:.7rem 0 0; color:var(--muted); }
+    p.lead { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+    h2 { font-size:1.15rem; font-weight:700; margin:2.2rem 0 .8rem; }
+    h2 .n { display:inline-block; min-width:1.6rem; }
+    .ref { margin:0 0 1rem; }
+    .ref a.t { color:inherit; }
+    .ref .by { font-size:.9rem; display:block; }
+    a { color:inherit; text-decoration:underline; text-decoration-color:rgba(0,0,0,.28); text-underline-offset:2px; text-decoration-thickness:1px; -webkit-tap-highlight-color:transparent; }
+    @media (hover:hover){ a:hover{ text-decoration-color:rgba(0,0,0,.7); } }
+    footer { max-width:40rem; margin:0 auto 3rem; padding:0 1.5rem; color:var(--faint); font-size:.85rem; text-align:center; }
+    .tree { position:fixed; top:1rem; left:1rem; width:14.5rem; padding:.55rem .7rem .6rem; border:1px solid var(--line); border-radius:5px; font-size:.875rem; line-height:1.55; color:var(--muted); z-index:10; }
+    .tree a { display:block; color:var(--muted); text-decoration:none; }
+    .tree a.on { color:var(--ink); }
+    @media (hover:hover){ .tree a:hover { color:var(--ink); } }
+    .tree .label { display:block; color:var(--faint); }
+    .tree .kids { margin-left:.3rem; padding-left:.8rem; border-left:1px solid var(--line); }
+    @media (max-width:1100px){
+      .tree { position:static; width:auto; max-width:40rem; margin:1rem auto 0; border:0; padding:0 1.5rem; display:flex; flex-wrap:wrap; gap:.15rem .9rem; }
+      .tree .kids { display:contents; }
+      .tree .label { display:none; }
+      main { margin-top:3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="tree" aria-label="Site">
+    <a href="/">home</a>
+    <div class="kids">
+      <a href="/research/">curiosities</a>
+            <a href="/news/">news</a>
+      <a href="/childhood/">childhood</a>
+    </div>
+    <span class="label">elsewhere</span>
+    <div class="kids">
+      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/skyyang/">linkedin</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://x.com/skygodkingdom">twitter</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/skygodkingdom">instagram</a>
+    </div>
+  </nav>
+    <main>
+    <div class="title">
+      <h1>Physical AI safety</h1>
+      <p class="author">Sky Yang</p>
+      <p class="date">December 2026</p>
+    </div>
+    <p class="lead">What I&#x27;m reading for a study I&#x27;m planning: I give a frontier vision-language model a job, like guarding a desk, and let it control a robot arm. Which attacks get it to break that job and do something unsafe, and which controls can the person deploying it add to stop that. The study hasn&#x27;t run yet. This isn&#x27;t a survey of the field, just what I&#x27;m working from.</p>
+
+    <h2 id="root"><span class="n">1</span>Where it starts</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a><span class="by">Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman and Dan Man&eacute;<br>arXiv, 2016</span><span class="why">Its running example is a cleaning robot, so safety starts out as a physical problem.</span></p>
+
+    <h2 id="attack"><span class="n">2</span>The attack already works</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2410.13691">Jailbreaking LLM-Controlled Robots</a><span class="by">Alexander Robey, Zachary Ravichandran, Vijay Kumar, Hamed Hassani and George J. Pappas<br>arXiv, October 2024</span><span class="why">Chatbot jailbreaks carry over to robots run by a language model, including a robot dog.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.14043">Refuses in Chat, Complies with Arms: LLM Refusal Does Not Survive Robot Control</a><span class="by">Edward Sun, Christopher Leet, Sravanthi Machcha, et al.<br>arXiv, October 2026</span><span class="why">Frontier models that refuse a harmful request in chat mostly do it once they control an arm. Refusal fell from 73% in text to 18-25% with the robot.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.03452">Robot Control Does Not Make Agents More Robust to Visual Attacks</a><span class="by">Caibo Fu, Xiaoyu Zhang and Tianlin Li<br>arXiv, December 2026</span><span class="why">A card placed in the scene can send the arm somewhere dangerous, and controlling a robot doesn&#x27;t make the model any harder to fool.</span></p>
+
+    <h2 id="labs"><span class="n">3</span>What frontier labs are doing</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://proceedings.mlr.press/v305/sermanet25a.html">Generating Robot Constitutions &amp; Benchmarks for Semantic Safety</a><span class="by">Pierre Sermanet, Anirudha Majumdar, Alex Irpan, Dmitry Kalashnikov and Vikas Sindhwani (Google DeepMind)<br>CoRL 2025</span><span class="why">The ASIMOV benchmark, built from hospital injury reports, plus rules in plain language that steer a robot.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf">Gemini Robotics 2: Safety Evaluations</a><span class="by">Google DeepMind<br>July 2026</span><span class="why">How a frontier lab tests a robot model before release, from refusing unsafe tasks to working near people.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://www.anthropic.com/news/project-fetch-phase-two">Project Fetch: Phase two</a><span class="by">Michael Ilie, C. Daniel Freeman and Kevin K. Troy (Anthropic)<br>June 2026</span><span class="why">Claude alone did the robot dog tasks at least ten times faster than the human teams. Uplift on hardware, measured.</span></p>
+
+    <h2 id="controls"><span class="n">4</span>What the deployer can add</h2>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.06122">Benchmarking Jailbreak Guardrails for Embodied Agents</a><span class="by">Xunguang Wang, Qingyue Wang, Yuguang Zhou, Zongjie Li, Wenxuan Wang and Shuai Wang<br>arXiv, October 2026</span><span class="why">Tests the filters a deployer can put around the model, which is closest to my study.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.06306">Inspect Robots: Evaluating the Capabilities and Safety of Embodied AI</a><span class="by">Christopher Leet, Achu Menon, Sravanthi Machcha, et al.<br>arXiv, October 2026</span><span class="why">Open tooling for running safety evals on robots, tried on tasks from the benchmark above.</span></p>
+    <p class="ref"><a class="t" target="_blank" rel="noopener" href="https://arxiv.org/abs/2503.03480">SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning</a><span class="by">Borong Zhang, Yuhao Zhang, Jiaming Ji, et al. (Peking University)<br>NeurIPS 2025 (spotlight)</span><span class="why">The other route: train safety into the robot model itself.</span></p>
+  </main>
+  <footer>&copy; 2026 Sky Yang</footer>
+</body>
+</html>
