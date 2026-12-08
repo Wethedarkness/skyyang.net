@@ -18,16 +18,16 @@
 
 \title{\textbf{The Disappearing Em Dash:\\Punctuation, Impersonation and Engagement in B2B LinkedIn Writing}}
 \author{Sky Yang\\[2pt]\small Imagine AI, San Francisco\\\small\texttt{sky@imagineai.me}}
-\date{\small Working paper, version 3, December 8, 2026}
+\date{\small December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent The em dash became a telltale sign of AI, and people who used to use it, such as me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. I think part of it is this fear of sounding like AI, but the second part is almost like behavior shifting a little bit. I think the percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but if we control for length, format and topic, it's basically identical (0.996$\times$). People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that you're not using AI.
+\noindent The em dash became a telltale sign of AI, and people who used to use it, such as me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. Part of it may be the fear of sounding like AI, and part of it may be people who use AI noticing the problem and telling it to stop. The percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but if we control for length, format and topic, the difference goes away (0.996$\times$, 95\% CI 0.978 to 1.015). People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI.
 \end{abstract}
 
-\section{Why I did this}
+\section{Introduction}
 
 I think the em dash has been a problem in AI for a while, since around GPT-4o in 2024 \citep{goedecke2025}.
 
@@ -37,9 +37,9 @@ In the beginning, people didn't realize it was the em dash until people started 
 
 It's really interesting that people who used to use the em dash, such as me, stopped using it. (9 of my 30 posts in Q3 2025 had one; 0 of 83 since January 2026.) I think part of it is this fear of sounding like AI, but the second part is almost like behavior shifting a little bit.
 
-The second part is that people might just have been using AI to write all these LinkedIn posts and other things on the internet, and they suddenly notice, ``Hey, this is bad,'' and tell the AI to stop using em dashes \citep{altman2025emdash}. I think the percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it.
+The second part is that people might just have been using AI to write all these LinkedIn posts and other things on the internet, and they suddenly notice the problem and tell the AI to stop using em dashes \citep{altman2025emdash}. I think the percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it.
 
-\section{What happened}
+\section{Results}
 
 \begin{figure}[H]
 \centering
@@ -88,48 +88,44 @@ Colon after a word & 36.4\% & 40.9\% & $+4.5$ & [$+3.4$, $+6.4$] \\
 \label{tab:punct}
 \end{table}
 
-\section{Did readers care?}
+\subsection{Did readers care?}
 
 I think length is one of the reasons em dash posts get more reactions. (Median 942 characters vs 483.) I think the second is probably that the longer it is, the more thought people put into it. If we control for length, format and topic, it's basically identical. (0.996$\times$ [0.978, 1.015], Table~\ref{tab:fe}.) I think people don't necessarily care too much about a telltale sign of AI, as long as the post is interesting. I think there's a bigger irk, a bigger irritation or some sort of snarkiness towards AI, which I think I myself am a victim of.
 
 I'm not exactly sure why that is, and I want to dig more into it. It could be the followers as well. People who were using AI a lot more often could be more on the frontier of the AI landscape. If they're more frontier, maybe they're more involved in AI companies, and they're more connected, because people who are posting on LinkedIn have something going on in their lives. (Quitters vs never-users: 0.998$\times$ [0.91, 1.09].)
 
-\section{What version 1 got wrong}
+\subsection{What version 1 got wrong}
 
 I think having a longer time horizon makes a lot more sense, because you can't really see the full effect unless you wait until the experiment plays out. In this case, we have all the post data and access. (Version 1: Oct and Nov 2026 counts read 1.5 to 3 days after posting. Now: only the 208,651 posts read 14+ days after.)
 
 
 
-\section{Safety and impersonation}
+\section{Discussion: safety and impersonation}
 
 People are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that you're not using AI. It could mean that you are more cognizant of it.
 
-As any good writer does, use an em dash. I'm not saying I'm a good writer, but I did use em dashes in my previous writing. It's really interesting, because as people are using AI but trying to imitate humans, I think LinkedIn is becoming a graveyard.
-
 AI changed the way we communicate, the way companies communicate, from conferences to cold outreach to social media. With AI, the speed and efficiency of communication has increased. It lowered the bar of entry for creating content and sending messages, and it also raised the bar for signal. Now, your chatbot will filter you out of my shortlist. This also means that highly automated companies will want to work together. This creates a closed-loop production web, more commonly known as the agent economy. LinkedIn has been that connective tissue between companies. (From my November 8, 2026 video \citep{yang2026video}.)
-
-As LinkedIn is becoming a graveyard, in SF, people used to have agent-to-agent interaction maybe 20 to 40\% of the time. As AI harnesses and models got better this year, specifically since Claude Cowork came out, agent communication in SF skyrocketed to more than 80\% of the time, meaning your agent is automating your communication. I'm not sure those percentages are correct; that's just my estimate from my personal experience \citep{techcrunch2026cowork}.
-
-This is concerning because, with agent-to-agent communication, people are falling in love with their chatbot. I'm falling in love with my chatbot. At Supabase Select, Steve Wozniak joked that the downfall of humanity will be people falling in love with a chatbot. That's already happening.
 
 LinkedIn really became almost this battleground, this forum that's left as the record of how people talk, which is exactly what we were trying to figure out. How do people behave? How does AI behave differently from how people behave? Is AI trying to mimic human behavior? And what is the most efficient way for agents to talk to each other?
 
 Goodhart's law says that when a measure becomes a target, it stops being a good measure \citep{goodhart1975, strathern1997}. The em dash was a rough AI tell only until people started steering around it, and GPT-5.4 now writes fewer em dashes than the average human essay \citep{freeburg2026}. So I don't think style tells can catch impersonation for long.
 
-\section{Limits}
+\section{Limitations}
 
-Obviously, we don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. Reactions on LinkedIn are not results. (Full list: Table~\ref{tab:limits}.)
+We don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. Reactions on LinkedIn are not results. (Full list: Table~\ref{tab:limits}.)
 
 \section*{Conflict of interest}
-Yes, there is a conflict of interest here. I co-founded Imagine AI, which runs the benchmark and sells an AI agent that writes and manages LinkedIn for companies. (Our agent writes posts that go out under customers' names, so the impersonation point applies to us too.)
+I co-founded Imagine AI, which runs the benchmark and sells an AI agent that writes and manages LinkedIn for companies. (Our agent writes posts that go out under customers' names, so the impersonation point applies to us too.)
 
-\section*{My takeaway}
+\section{Conclusion}
 The em dash became a telltale sign of AI. People have become very cognizant of it over the past year and a half. People are trying to use AI to mimic a real human, imitating how a human behaves and how a human talks, which is one of the premises for why we started the company.
 
-Even I'm concerned about the future, but I'm hopeful, because this is the new way of communication. Now you have agents, and you're able to keep in touch with more connections than ever before.
 
-\section*{Thanks, data and code}
-Neo Lee (framework, \citealp{lee2026distribution}). Imagine AI benchmark, read Dec 6, 2026. Numbers unchanged from version 2. Code and aggregates: \url{https://skyyang.net/research/em-dash/}.
+\section*{Use of AI tools}
+This work used large language model (LLM) assistants for literature search, fact-checking, analysis code, topic labeling and copy-editing, including drafting of short passages. The author reviewed all text, numbers and references and takes full responsibility for the content.
+
+\section*{Acknowledgements, data and code}
+Neo Lee (framework, \citealp{lee2026distribution}). Imagine AI benchmark, read Dec 6, 2026. Code and aggregates: \url{https://skyyang.net/research/em-dash/}.
 
 \bibliographystyle{plainnat}
 {\small\setlength{\bibsep}{2pt}
@@ -163,29 +159,7 @@ S.~Yang. How are some companies so good at {LinkedIn}? I built a tool to find ou
 \end{thebibliography}}
 
 \appendix
-\section{Fact check}
-
-\begin{table}[H]
-\centering\small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
-\toprule
-Dictated & Record \\
-\midrule
-since GPT-3 & no: GPT-3.5 barely; GPT-4o (2024) about 10$\times$ more \citep{goedecke2025} \\
-reward or alignment step & partly: Altman, users liked them, OpenAI added more \citep{pi2026emdash}; also 1800s books \citep{goedecke2025}, markdown + RLHF \citep{freeburg2026}; unsettled \\
-AI slop & spread 2024 \citep{willison2024slop}; Merriam-Webster 2025 word \citep{mw2025slop} \\
-tell the AI to stop & ChatGPT obeys it from Nov 14, 2025, per Altman \citep{altman2025emdash} \\
-since Claude Cowork & preview Jan 12, 2026 \citep{techcrunch2026cowork} \\
-20--40\%, 80\% & personal estimate, not measured \\
-such as me & 9/30 Q3 2025, 4/38 Q4 2025, 0/83 since Jan 2026 \\
-followers & 1.21$\times$ is within author, so followers held fixed \\
-basically identical & length may be part of the effect \\
-Wozniak & heard at Supabase Select; no transcript \\
-Nov 10 post & 21.4\% $\to$ 4.0\% all posts; its 1.08$\times$ does not hold \\
-\bottomrule
-\end{tabularx}
-\caption{Checks on the dictated text.}
-\end{table}
+\section{Limitations in detail}
 
 \begin{table}[H]
 \centering\small
@@ -197,6 +171,7 @@ Scope & LinkedIn only; B2B, tech, English \\
 Outcome & reactions only; no impressions \\
 AI use & not observed; no claim on how any post was written \\
 Design & observational; not pre-registered \\
+Length & if em dashes make posts longer, controlling for length can hide part of the effect \\
 Topic labels & LLM classifier, 82.7--89.6\% vs model-assisted labels \\
 Quitting & some late windows have 3 posts, so some zeros are chance \\
 \bottomrule
