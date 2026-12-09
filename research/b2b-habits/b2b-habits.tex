@@ -20,20 +20,25 @@
 \author{Sky Yang\\[2pt]\small Imagine AI, San Francisco\\\small\texttt{sky@imagineai.me}}
 \date{\small Working paper, December 2026}
 
+\hypersetup{pdftitle={Team Breadth, Cadence, Topic and Format: Testing Four Posting Habits of B2B Companies on LinkedIn},pdfauthor={Sky Yang}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-I always had a hard time evaluating and understanding how companies really communicate, and LinkedIn has become the connective tissue between them. Our October 2026 report on four habits of successful B2B companies on LinkedIn was more commercial. Its reaction counts were taken about three days after posting, the medians had no intervals, and comparing different accounts picks up account-level differences. So I went back with 242,894 posts from 1,257 B2B companies (January 2025 to November 2026), kept only posts read 14 or more days after posting, and compared each person to their own posts. Some claims still hold. Images still do much better than plain text, but the effect went down from about 2$\times$ to 1.71$\times$. Personal stories went down from about 2.4$\times$ to 1.99$\times$. Companies where lots of people post see 3.9$\times$, but a lot of that could just be that the company has more employees, and it is 2.0$\times$ once we control for how many people posted at all. Posting 2 to 3 times a week, or any other number of times, does not make each post more popular.
+LinkedIn has become the connective tissue between B2B companies, but most advice about what works there rests on weak measurement, including our own. Our October 2026 report on four habits of B2B companies that do well on LinkedIn read reaction counts about three days after posting, gave medians with no intervals and compared different accounts with each other. I re-test the four habits on 242,894 posts from 1,257 B2B companies (January 2025 to November 2026), keeping only posts read 14 or more days after posting and comparing each person with their own posts. Two habits hold but are smaller than we reported. Images get 1.71$\times$ the reactions of plain text, down from about 2$\times$, and personal stories get 1.99$\times$ the reactions of industry takes, down from about 2.4$\times$. Companies with four or more regular posters get 3.9$\times$ the weekly reactions of companies with zero or one, but that falls to 2.0$\times$ once I control for how many people posted at all, so a lot of the original effect is company size and coverage. There is no sweet spot in how often to post: more posts in a week means fewer reactions per post and more in total. All estimates are observational.
 \end{abstract}
 
-\section*{The short version}
+\section{Introduction}
+
+I have always found it hard to evaluate how companies actually communicate. LinkedIn has become the main place B2B companies talk to each other in public, and I wanted to understand it better: what kind of content works, how often to post and how companies network there.
+
+In October 2026 our team published a report on four habits of B2B companies that win on LinkedIn \citep{yang2026habits}: images over plain text, personal stories over industry takes, lots of people at the company posting, and posting 2 to 3 times a week. Looking back, that report was more commercial. Work on what makes online content spread usually looks at single pieces of content \citep{berger2012viral}. This paper looks at habits instead, and re-tests the same four with stricter measurement. Section~\ref{sec:wrong} covers what was wrong with the October numbers, Section~\ref{sec:results} what held up, and Table~\ref{tab:summary} has the short version.
 
 \begin{table}[H]
 \centering\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}}
 \toprule
-Habit (Oct 2026 report) & Oct report & Now (95\% range) & Verdict \\
+Habit (Oct 2026 report) & Oct report & Now (95\% interval) & Verdict \\
 \midrule
 Images over plain text & about 2.0$\times$ & 1.71$\times$ [1.67, 1.74] & holds, smaller \\
 Personal stories over industry takes & about 2.4$\times$ & 1.99$\times$ [1.93, 2.05] & holds, smaller \\
@@ -45,21 +50,15 @@ Post 2--3 times a week & sweet spot & per post: 0.83$\times$ [0.81, 0.84] at 3 p
 \label{tab:summary}
 \end{table}
 
-\section{Why I went back}
+\section{What was wrong with the October report}\label{sec:wrong}
 
-I always had a hard time evaluating and understanding how companies are really communicating. LinkedIn has been that connective tissue between companies, and I wanted to know more: what type of content, timing, how companies network, and how this relates to their revenue.
-
-I think our October report on the 4 habits to success on LinkedIn \citep{yang2026habits} was more commercial. Even though I tried to stay unbiased, the claim that lots of people at companies post is very true. Companies typically post. I thought there was a huge alpha in people posting on the same day. However, a lot of it could just be that the company has a lot of employees, and if a few of them post, it can look like coordinated content. (Same person, a day when 3+ colleagues also posted: 1.02$\times$ [0.99, 1.04] per post. Four or more regular posters vs zero or one, per company: 3.9$\times$ [3.1, 4.9] weekly reactions, and 2.0$\times$ [1.5, 2.6] when we also control for how many people posted at all.)
-
-\section{What was wrong with the October report}
-
-\paragraph{Reactions were counted too early.} When we scraped a post, the median count was taken about 3 days after posting, which is the big problem. Posts can keep getting reactions for weeks or months, and even months later people's posts still get re-engagement, though the engagement starts to drop off. I would say about 95\% of engagement is done within the first month, and the data supports it (Table~\ref{tab:age}). (Kept: posts read 14+ days after posting. 136,462 dropped, 242,894 kept.)
+\paragraph{Reactions were counted too early.} In the October data the median post was read about three days after it went up. Posts keep getting reactions for weeks, and some get re-engagement months later, though it drops off \citep{szabo2010predicting}. A count read 0--2 days after posting is on average 78\% of the count four months later, and by 30--59 days it is 96\% (Table~\ref{tab:age}). So I keep only posts read 14 or more days after posting: 242,894 kept and 136,462 dropped.
 
 \begin{table}[H]
 \centering\small
 \begin{tabular}{lccr}
 \toprule
-Count read this long after posting & Share of the 4+ month count & 95\% range & Posts \\
+Count read this long after posting & Share of the 4+ month count & 95\% interval & Posts \\
 \midrule
 0--2 days & 0.78 & [0.73, 0.82] & 46,912 \\
 3--6 days & 0.84 & [0.79, 0.88] & 28,247 \\
@@ -74,37 +73,42 @@ Count read this long after posting & Share of the 4+ month count & 95\% range & 
 \label{tab:age}
 \end{table}
 
-\paragraph{No intervals.} There were no intervals in the previous report, so the medians had no error bars, which is a real issue. This time we put a 95\% range on every main number.
+\paragraph{No intervals.} The October medians had no error bars. Every main number here has a 95\% interval, with errors clustered by author, or by company for the company-level test \citep{cameron2015practitioner}.
 
-\paragraph{Comparing different accounts.} I think account-level differences are important. Different accounts have different follower counts and different audiences. The YC paper \citep{lee2026distribution} showed each person's reactions follow their own curve, so we don't compare people against each other, because when you compare different accounts you pick up account-level differences.
+\paragraph{Comparing different accounts.} Accounts have different follower counts and different audiences, so comparing one account with another mostly picks up those differences. A companion study from our group \citep{lee2026distribution} found that each person's reactions follow their own curve, so here each person is compared only with their own posts, using author fixed effects \citep{guimaraes2010simple}. The team-breadth test is about companies and can't do this, so it controls for page followers, how many people we track and industry instead.
 
-\section{What held up and what didn't}
+\section{What held up and what didn't}\label{sec:results}
 
-\paragraph{Images and personal stories.} We put more data in this report, and we found that some claims, such as images doing much better, still hold. Images still do much better, but it went down from about 2$\times$ to about 1.71$\times$. Same for specific categories of content, such as personal stories, down from about 2.4$\times$ to 1.99$\times$. I think we have to be more strict in how we measure data in this research.
+\paragraph{Images and personal stories.} Both still hold, and both are smaller. A single image gets 1.71$\times$ [1.67, 1.74] the reactions of the same author's text-only posts, down from about 2$\times$, and carousels get 2.62$\times$. Personal stories get 1.99$\times$ [1.93, 2.05] the reactions of the same author's industry takes, down from about 2.4$\times$. The numbers look about the same in both halves of the split sample and with errors clustered by company (Table~\ref{tab:within}). Topic labels come from a language-model classifier and are not perfect (Appendix~\ref{app:method}).
 
-\paragraph{Posting 2--3 times a week.} Posting 2 to 3 times a week, or however many times, does not have a direct correlation with how popular your post gets. Something to think about is that when you post less, your post may get more reactions. When you post more, all those reactions added together can be more than one or two posts with highly concentrated reactions. This is kind of undetermined. We're not able to figure that out deterministically. (Same person: a week with three posts gets 0.83$\times$ [0.81, 0.84] the reactions per post of a one-post week, and 2.89$\times$ [2.83, 2.96] the weekly total. Nothing special happens at 2--3 posts.)
+\paragraph{Lots of people posting.} The October report said companies where lots of people post get about 7$\times$ the reactions. Companies with four or more regular posters do get 3.9$\times$ [3.1, 4.9] the weekly reactions of companies with zero or one, after controlling for page followers and how many people we track. But bigger companies have more people who could post, and once I also control for how many people posted at all it drops to 2.0$\times$ [1.5, 2.6] (Table~\ref{tab:h1}). A lot of the original effect is just company size and coverage.
 
-\section{Coverage}\label{sec:coverage}
+I also thought there was a big boost when colleagues post on the same day, since that can look like coordinated content. There isn't one. The same person's post on a day when 3 or more colleagues also posted gets 1.02$\times$ [0.99, 1.04] the reactions of their other posts.
 
-I pulled every account executive at one of our customers off LinkedIn and ran them through benchmark, 37 AEs + 3 sales leads. I realized we only had 2 of them tracked before and neither had ever been scraped, so our numbers for that company were basically marketing + one exec.
+\paragraph{Posting 2--3 times a week.} There is no sweet spot at 2 to 3 posts a week. For the same person, a week with three posts gets 0.83$\times$ [0.81, 0.84] the reactions per post of a one-post week and 2.89$\times$ [2.83, 2.96] the weekly total. Reactions per post go down steadily as a person posts more in a week while the weekly total keeps going up, and nothing special happens at 2--3 (Figure~\ref{fig:cad}, Table~\ref{tab:h2}). Whether a few posts with a lot of reactions beat more posts with fewer depends on what a company wants, and this data can't settle it.
 
 \section{Limits}
 
-Obviously, we don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. What we're trying to do here is reverse engineer the LinkedIn algorithm and how it works. I also have to account for every time the LinkedIn algorithm changes. It could be every quarter, every few months or every few years. What the LinkedIn algorithm is at any given time is not deterministic.
+\paragraph{Coverage.} The benchmark doesn't see all of LinkedIn, and coverage inside a company is uneven. When I pulled every account executive at one company we work with, 37 AEs and 3 sales leads, only 2 of them had been tracked before and neither had ever been scraped, so that company's numbers were basically marketing plus one exec. Gaps like this mostly affect the team-breadth test.
 
-Reactions on LinkedIn are not results. There's a difference between the reaction given and the actual result. Reactions are observational data that we see for general top-of-funnel, top-level information.
+\paragraph{The algorithm changes.} LinkedIn changes how its feed ranks posts, sometimes every quarter and sometimes every few years. These results describe January 2025 to November 2026 and may not hold after that.
 
-Per this LessWrong post I read this morning about separating evidence \citep{xu2021strong}, there is small evidence and there is overwhelming big evidence. Strong evidence is quite common, and it is possible to state strong evidence in many regards. But in practice, you have to separate your evidence, which is observational, from your theories, and stay clear about how strong you are in those theories and in that evidence.
+\paragraph{Reactions are not results.} A reaction is a top-of-funnel signal, not a lead, a hire or revenue. Optimizing for reactions can drift away from what a company actually wants \citep{strathern1997improving}.
+
+\paragraph{Everything is observational.} Fixed effects remove stable differences between people but not choices that change week to week, like posting more when there is big news. Nothing was preregistered. The main safeguard is the split sample: companies were hashed into two halves before testing, and all four replication-half tests pass a Holm correction \citep{holm1979simple} with $p<10^{-11}$. At this sample size that says more about precision than about cause, so where I write that one thing ``gets'' more reactions than another, read it as an association.
 
 \section*{Conflict of interest}
-I think our October report was more commercial. Even though I try to stay unbiased, I co-founded Imagine AI, which runs the benchmark and sells a product that helps companies post on LinkedIn.
+I co-founded Imagine AI, which runs the benchmark used here and sells a product that helps companies post on LinkedIn. The October report was more commercial, and this paper corrects it.
 
-\section*{Thanks, data and code}
-Neo Lee (framework). Imagine AI benchmark, read Dec 6, 2026. Code and results: skyyang.net.
+\section*{Use of AI tools}
+I used AI assistants to help write the analysis code, run checks and edit the text. I checked the numbers and claims myself and am responsible for them.
+
+\section*{Data, code and thanks}
+Data: Imagine AI benchmark (benchmark.useimagine.ai), read December 6, 2026. Code and results: \url{https://skyyang.net/research/b2b-habits/b2b-habits-code.zip}. Thanks to Neo Lee for the framework.
 
 \clearpage
 \appendix
-\section{How it was measured}
+\section{How it was measured}\label{app:method}
 
 \begin{table}[H]
 \centering\small
@@ -122,7 +126,7 @@ Images, stories & 2,505 people with 18+ posts (140,085 posts); author + month fi
 Team breadth & 1,164 companies, weekly reactions Sep 2025 to Aug 2026; regular poster = 12+ posts in 52 weeks; log page followers, log tracked people, industry fixed effects; robust errors \\
 Cadence & 71,538 person-weeks with 1+ post; person + calendar-week fixed effects; clustered by person \\
 Same-day check & 147,168 posts by 2,635 people with 18+ posts; author + month fixed effects; log length \\
-Topic labels & language-model classifier; 82.7\% (old) and 89.6\% (current) accuracy on a 306-post set, model-assisted labels, no human coders \\
+Topic labels & Gemini Flash classifier, two versions (Oct 2026). Accuracy on a 306-post check set: 82.7\% (first version) and 89.6\% (current), weighted to how common each topic is; 79.1\% and 85.9\% with every topic weighted equally. Check-set labels were model-assisted, with no independent human coders \\
 Pre-registration & none; no timestamped record predates the analysis \\
 Multiple tests & four replication-half tests, Holm-corrected; all $p<10^{-11}$ \\
 \bottomrule
@@ -262,14 +266,20 @@ Person-weeks & 35,477 & 36,061 & 35,477 & 36,061 \\
 
 \bibliographystyle{plainnat}
 \begin{thebibliography}{10}
+\bibitem[Berger and Milkman(2012)]{berger2012viral}
+J.~Berger and K.~L. Milkman. What makes online content viral? \emph{Journal of Marketing Research}, 49(2):192--205, 2012.
 \bibitem[Cameron and Miller(2015)]{cameron2015practitioner}
 A.~C. Cameron and D.~L. Miller. A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources}, 50(2):317--372, 2015.
 \bibitem[Guimar{\~a}es and Portugal(2010)]{guimaraes2010simple}
 P.~Guimar{\~a}es and P.~Portugal. A simple feasible procedure to fit models with high-dimensional fixed effects. \emph{The Stata Journal}, 10(4):628--649, 2010.
+\bibitem[Holm(1979)]{holm1979simple}
+S.~Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
 \bibitem[Lee(2026)]{lee2026distribution}
 N.~Lee. The distribution of {LinkedIn} engagement: A study of {Y Combinator} founders. Imagine AI Research, 2026. \url{https://useimagine.ai/blog/the-distribution-of-linkedin-engagement}.
-\bibitem[Xu(2021)]{xu2021strong}
-M.~Xu. Strong evidence is common. LessWrong, 2021. \url{https://www.lesswrong.com/posts/JD7fwtRQ27yc8NoqS/strong-evidence-is-common}.
+\bibitem[Strathern(1997)]{strathern1997improving}
+M.~Strathern. `Improving ratings': Audit in the {British} university system. \emph{European Review}, 5(3):305--321, 1997.
+\bibitem[Szabo and Huberman(2010)]{szabo2010predicting}
+G.~Szabo and B.~A. Huberman. Predicting the popularity of online content. \emph{Communications of the ACM}, 53(8):80--88, 2010.
 \bibitem[Yang(2026)]{yang2026habits}
 S.~Yang. 4 habits of {B2B} companies that win on {LinkedIn}: A study of over 1,000 {B2B} companies. Imagine AI Research, October 2026. \url{https://useimagine.ai/blog/four-habits-b2b-linkedin}.
 \end{thebibliography}
