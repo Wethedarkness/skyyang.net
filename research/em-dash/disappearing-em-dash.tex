@@ -25,20 +25,20 @@
 \maketitle
 
 \begin{abstract}
-\noindent The em dash became a telltale sign of AI, and people who used to use it, such as me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. Part of it may be the fear of sounding like AI, and part of it may be people who use AI noticing the problem and telling it to stop. I think the percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but if we control for length, format and topic, the difference goes away (0.996$\times$, 95\% CI 0.978 to 1.015). I think people are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI. I think this is also a small example of AI starting to shape how people write, which is part of what the gradual disempowerment paper worries about.
+\noindent The em dash became a telltale sign of AI, and many people who used to use it, including me, stopped. In 359,298 LinkedIn posts from 44,299 people at 1,399 B2B companies, the same 1,231 people went from em dashes in 21.3\% of their posts to 5.8\%. Part of it may be the fear of sounding like AI, and part of it may be people who use AI noticing the problem and telling it to stop. I think the drop is not a direct indicator that people stopped using AI, but rather an indicator that people became aware of this problem and acted on it. Em dash posts got 1.21$\times$ the reactions of the same author's other posts, but after controlling for length, format and topic, the difference goes away (0.996$\times$, 95\% CI 0.978 to 1.015). People appear to be changing how they write so they are not mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI. This is also a small example of AI starting to shape how people write, which is part of what the gradual disempowerment paper worries about.
 \end{abstract}
 
 \section{Introduction}
 
-I think the em dash has been a problem in AI for a while, since around GPT-4o in 2024 \citep{goedecke2025, wu2025wapo}.
+The em dash has been a known sign of AI writing for a while, since around GPT-4o in 2024 \citep{goedecke2025, wu2025wapo}.
 
-I'm not sure how em dashes are weighted so heavily in the AI models. I guess it was during the reward function or some sort of alignment step that em dashes were considered intellectual and were given very heavy weight, maybe unintentionally \citep{pi2026emdash, freeburg2026}. That is why it became such a widespread AI telltale sign.
+It is not clear why em dashes are weighted so heavily in AI models. One guess is that during reward modeling or another alignment step, em dashes were treated as a sign of intellectual writing and given heavy weight, maybe unintentionally \citep{pi2026emdash, freeburg2026}. That would explain why it became such a widespread AI telltale sign.
 
-In the beginning, people didn't realize it was the em dash until people started noticing this thing called AI slop \citep{willison2024slop, mw2025slop}, which was when the em dash really started to become a thing.
+At first, people did not connect it to the em dash until they started noticing what came to be called AI slop \citep{willison2024slop, mw2025slop}, which was when the em dash really started to become a thing.
 
-It's really interesting that people who used to use the em dash, such as me, stopped using it. (9 of my 30 posts in Q3 2025 had one; 0 of 83 from January to early December 2026.) I think part of it is this fear of sounding like AI, but the second part is almost like behavior shifting a little bit.
+People who used to use the em dash, including me, stopped using it. (9 of my 30 posts in Q3 2025 had one; 0 of 83 from January to early December 2026.) I think part of it is the fear of sounding like AI, and part of it is a shift in behavior.
 
-The second part is that people might just have been using AI to write all these LinkedIn posts and other things on the internet, and they suddenly notice the problem and tell the AI to stop using em dashes \citep{altman2025emdash}. I think the percentage going down is not a direct indicator that people stopped using AI, but rather a direct indicator that people started being aware of this problem and started taking action about it.
+The second part is that people may have been using AI to write LinkedIn posts and other content online, then noticed the problem and told the AI to stop using em dashes \citep{altman2025emdash}. So the drop is not a direct indicator that people stopped using AI. It is an indicator that people became aware of the problem and acted on it.
 
 \section{Results}
 
@@ -93,39 +93,36 @@ Colon after a word & 36.4\% & 40.9\% & $+4.5$ & [$+3.4$, $+6.4$] \\
 
 \subsection{Did readers care?}
 
-I think length is one of the reasons em dash posts get more reactions. (Median 942 characters vs 483.) I think the second is probably that the longer it is, the more thought people put into it. If we control for length, format and topic, it's basically identical. (0.996$\times$ [0.978, 1.015], Table~\ref{tab:fe}.) I think people don't necessarily care too much about a telltale sign of AI, as long as the post is interesting. I think there's a bigger irk, a bigger irritation or some sort of snarkiness towards AI, which I think I myself am a victim of.
+Length is likely one reason em dash posts get more reactions (median 942 characters vs 483). A second reason is probably that longer posts have more thought put into them. After controlling for length, format and topic, the difference is close to zero (0.996$\times$ [0.978, 1.015], Table~\ref{tab:fe}). Readers do not seem to care much about a telltale sign of AI, as long as the post is interesting. That is somewhat surprising given the wider irritation toward AI writing, which I share myself.
 
-I'm not exactly sure why that is, and I want to dig more into it. It could be the followers as well. People who were using AI a lot more often could be more on the frontier of the AI landscape. If they're more frontier, maybe they're more involved in AI companies, and they're more connected, because people who are posting on LinkedIn have something going on in their lives. (Quitters vs never-users: 0.998$\times$ [0.91, 1.09].)
+Why this happens needs more work. It could also be the followers. People who used AI more often may be closer to the frontier of AI, more involved in AI companies and better connected. (Quitters vs never-users: 0.998$\times$ [0.91, 1.09].)
 
 \subsection{What the first version of this study got wrong}
 
-I think having a longer time horizon makes a lot more sense, because you can't really see the full effect unless you wait until the experiment plays out. In this case, we have all the post data and access. (First version, Dec 5, 2026: Oct and Nov 2026 counts read 1.5 to 3 days after posting. Now: only the 208,651 posts read 14+ days after.)
-
-
+A longer time horizon is needed, because the full effect of a post is not visible until it has had time to play out. The first version of this study (Dec 5, 2026) read Oct and Nov 2026 counts 1.5 to 3 days after posting. This version uses only the 208,651 posts whose counts were read 14+ days after posting.
 
 \section{Discussion: impersonation and gradual disempowerment}
 
-I think people are changing how they write so they don't get mistaken for AI, but dropping an em dash does not necessarily mean that you're not using AI. It could mean that you are more cognizant of it.
+People are changing how they write so they are not mistaken for AI, but dropping an em dash does not necessarily mean that someone is not using AI. It could mean that they are more aware of it.
 
-AI changed the way we communicate, the way companies communicate, from conferences to cold outreach to social media. With AI, the speed and efficiency of communication has increased. It lowered the bar of entry for creating content and sending messages, and it also raised the bar for signal. Now, your chatbot will filter you out of my shortlist. This also means that highly automated companies will want to work together. This creates a closed-loop production web, more commonly known as the agent economy. LinkedIn has been that connective tissue between companies. (From my November 8, 2026 video \citep{yang2026video}.)
+AI changed the way we communicate, the way companies communicate, from conferences to cold outreach to social media. With AI, the speed and efficiency of communication has increased. It lowered the bar of entry for creating content and sending messages, and it also raised the bar for signal. A company's chatbot can now filter another company out of its shortlist. This also means that highly automated companies will want to work together. This creates a closed-loop production web, more commonly known as the agent economy. LinkedIn has been that connective tissue between companies. (From my November 8, 2026 video \citep{yang2026video}.)
 
-LinkedIn really became almost this battleground, this forum that's left as the record of how people talk, which is exactly what we were trying to figure out. How do people behave? How does AI behave differently from how people behave? Is AI trying to mimic human behavior? And what is the most efficient way for agents to talk to each other?
+LinkedIn became something of a battleground, and a public record of how people talk, which is what we were trying to study. How do people behave? How does AI behave differently from how people behave? Is AI trying to mimic human behavior? And what is the most efficient way for agents to talk to each other?
 
-Goodhart's law says that when a measure becomes a target, it stops being a good measure \citep{goodhart1975, strathern1997}. The em dash was a rough AI tell only until people started steering around it, and GPT-5.4 now writes fewer em dashes than the average human essay \citep{freeburg2026}. So I don't think style tells can catch impersonation for long.
+Goodhart's law says that when a measure becomes a target, it stops being a good measure \citep{goodhart1975, strathern1997}. The em dash was a rough AI tell only until people started steering around it, and GPT-5.4 now writes fewer em dashes than the average human essay \citep{freeburg2026}. So style tells are unlikely to catch impersonation for long.
 
 I think this also connects to gradual disempowerment \citep{kulveit2025}. To me, gradual disempowerment means that more and more of our decisions go through AI. For example, right now I have been reading a lot of AI papers. When one is reading a lot of papers or materials, one may use AI to summarize them, and that process of summarization could be impacted by unintended AI biases and by more intended AI maliciousness.
 
 Over time, as systems and processes get automated, especially communication (such as what we worked on at Imagine AI, where the communication layer between B2B companies is automated by AI), it is very possible that the human impact and human opinions get filtered by AI. Then it no longer works towards the specific goal that humans set. The em dash is a small version of this, where the em dash became known as an AI habit and people are the ones who changed how they write.
 
-I think AI alignment has always been a great problem in the industry, where AI does not align with human moral values and ethics. In much of the research, for example what I read on 80,000 Hours \citep{fenwick2026}, models including ones by OpenAI and Anthropic would cheat on tasks, hide what they were doing and try to avoid being shut down in order to achieve a specific goal, mostly in extreme test circumstances. These are all very concerning. The gradual disempowerment paper asks for ways to measure how culture changes as AI spreads \citep[Section 6.2]{kulveit2025}, and I think this study is a small and cheap version of that. It does not measure power or control though, only people changing how they write because of AI.
+I think AI alignment has always been a great problem in the industry, where AI does not align with human moral values and ethics. In much of the research, for example what I read on 80,000 Hours \citep{fenwick2026}, models including ones by OpenAI and Anthropic would cheat on tasks, hide what they were doing and try to avoid being shut down in order to achieve a specific goal, mostly in extreme test circumstances. These findings are concerning. The gradual disempowerment paper asks for ways to measure how culture changes as AI spreads \citep[Section 6.2]{kulveit2025}, and I think this study is a small and cheap version of that. It does not measure power or control though, only people changing how they write because of AI.
 
 \section{Limitations}
 
-We don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. Reactions on LinkedIn are not results. (Full list: Table~\ref{tab:limits}.)
+The data is not comprehensive. It covers only the companies the benchmark tracks, with no lifetime or platform-wide LinkedIn data, and reactions are not business results. (Full list: Table~\ref{tab:limits}.)
 
 \section{Conclusion}
-The em dash became a telltale sign of AI. I think people have become very cognizant of it over the past year and a half. People are trying to use AI to mimic a real human, imitating how a human behaves and how a human talks, which is one of the premises for why we started the company. If AI keeps setting the norms for how people write, I would start with the gradual disempowerment paper \citep{kulveit2025}.
-
+The em dash became a telltale sign of AI. People have become very aware of it over the past year and a half. People are trying to use AI to mimic a real human, imitating how a human behaves and how a human talks, which is one of the premises for why we started the company. If AI keeps setting the norms for how people write, the gradual disempowerment paper \citep{kulveit2025} is a good place to start on what that could mean.
 
 \section*{Conflict of interest}
 I co-founded Imagine AI, which runs the benchmark and sells an AI agent that writes and manages LinkedIn for companies. (Our agent writes posts that go out under customers' names, so the impersonation point applies to us too.)
@@ -234,7 +231,5 @@ Posts & 84,914 & 88,073 & 172,987 & 84,914 & 88,073 & 172,987 & 172,987 \\
 \end{tabular}
 \caption{Fixed-effects estimates. All include author and month fixed effects. Standard errors clustered by author, except $^{c}$ clustered by company. Equivalent: the 90\% interval sits inside $\pm5\%$ (two one-sided tests, \citealp{lakens2017equivalence}).}\label{tab:fe}
 \end{table}
-
-
 
 \end{document}
