@@ -25,14 +25,22 @@
 \maketitle
 
 \begin{abstract}
-LinkedIn has become the connective tissue between B2B companies, but most advice about what works there rests on weak measurement, including our own. Our October 2026 report on four habits of B2B companies that do well on LinkedIn read reaction counts about three days after posting, gave medians with no intervals and compared different accounts with each other. I re-test the four habits on 242,894 posts from 1,257 B2B companies (January 2025 to November 2026), keeping only posts read 14 or more days after posting and comparing each person with their own posts. Two habits hold but are smaller than we reported. Images get 1.71$\times$ the reactions of plain text, down from about 2$\times$, and personal stories get 1.99$\times$ the reactions of industry takes, down from about 2.4$\times$. Companies with four or more regular posters get 3.9$\times$ the weekly reactions of companies with zero or one, but that falls to 2.0$\times$ once I control for how many people posted at all, so a lot of the original effect is company size and coverage. There is no sweet spot in how often to post: more posts in a week means fewer reactions per post and more in total. All estimates are observational.
+The October 2026 report was more commercial leaning, and its counts were not comprehensive enough, as they were read only about three days after posting. In our data, the counts only come close to complete about two weeks after a post is created, and there were also no error bars, which is a major problem. I recognize those mistakes, so I decided to run the data again and this time be comprehensive and unbiased. I took 242,894 posts from 1,257 companies from January 2025 to November 2026, waited at least 14 days before reading the counts, and followed the idea of comparing each person to themselves. There are variables we cannot control across accounts, such as follower count, regular posting and engagement per follower. One could argue these are all a result of the person's posting habits, but that makes it difficult to control for them when comparing against accounts other than the person's own. A few results held up. Engagement for posts with images went from about 2$\times$ to 1.71$\times$ after rerunning the data, and posts in the personal stories category went from about 2.4$\times$ to 1.99$\times$. Team breadth was 3.9$\times$, which looked like a strong leading indicator, but it went to 2.0$\times$ once we controlled for how many people posted. And posting more often does not make each of a person's posts do better. The habits are still useful, just not as strong as we thought they were.
 \end{abstract}
 
 \section{Introduction}
 
-I have always found it hard to evaluate how companies actually communicate. LinkedIn has become the main place B2B companies talk to each other in public, and I wanted to understand it better: what kind of content works, how often to post and how companies network there.
+When we started Imagine AI, it spun out of an academic project by Neo Lee showing that AI can actually imitate a specific person. This was during the time of GPT-4. I think it is an AI safety issue: if AI can imitate human behavior, it is useful enough that we were able to build a company on it. At the time the whole method was just a Markdown file, structured into writing samples, context, goal and a standard operating procedure for how to imitate the person. That turned out to be useful this year, when agent harnesses needed to imitate people. OpenClaw famously uses a similar method, with plain Markdown files like SOUL.md and USER.md loaded into the agent's prompt \citep{openclaw2026}.
 
-In October 2026 our team published a report on four habits of B2B companies that win on LinkedIn \citep{yang2026habits}: images over plain text, personal stories over industry takes, lots of people at the company posting, and posting 2 to 3 times a week. Looking back, that report was more commercial. Work on what makes online content spread usually looks at single pieces of content \citep{berger2012viral}. This paper looks at habits instead, and re-tests the same four with stricter measurement. Section~\ref{sec:wrong} covers what was wrong with the October numbers, Section~\ref{sec:results} what held up, and Table~\ref{tab:summary} has the short version.
+Imagine AI aims to replace LinkedIn, because LinkedIn is the connective tissue between a web of highly automated companies, what is commonly called a closed-loop production web \citep{critch2021multipolar}. Critch tells it as a story of how things go wrong when humans get left out of that loop, which is part of why I care who stays in it. As agents start to replace LinkedIn as the inter layer for human-to-human communication in B2B, we aim to engineer and reverse engineer LinkedIn's network algorithm and mimic human behavior and writing patterns. GPTZero describes the ways people get AI text past detectors in four tiers: paraphrasing prompts, paraphrasing models like DIPPER, black-box humanizer services and white-box attacks \citep{adam2026gptzero}. We just need the AI to sound like the person, with no need to pass a specific detector.
+
+When it comes to reverse engineering the network algorithm, we started by modeling the log-normal distribution of engagement \citep{lee2026distribution}, an effect that shows up wherever there are many small multiplicative effects, such as stocks and social media \citep{limpert2001lognormal}. We started categorizing posts, timing and engagement, and looking at network homophily \citep{mcpherson2001birds}. Metcalfe's law says the value of a network, where each node is equally valuable and can communicate with every other node like early telecommunication systems, is proportional to the square of the number of connected users \citep{metcalfe2013}. Dunbar's number says each person can only communicate with about 5 people deeply, maintain close relationships with 15, and keep about 150 meaningful relationships at most \citep{dunbar1993coevolution}. But what if we can reduce the cost of maintaining B2B relationships and optimize for high-value weak ties \citep{granovetter1973strength}? Then we can increase each person's effective network size and move toward $n^2$ growth. Because of homophily we get high-value clusters with high density (all the fintech companies can discover each other), and the clusters are connected through weak ties like bank to fintech to SaaS. That gives small-world properties, tight clustering and a short path to reach people through a few intros \citep{watts1998collective}.
+
+The problem is that people don't figure out what works on LinkedIn, it is usually a black box. From my experience talking to people, they usually spot posts that do well even when the account does not have many connections, and then replicate formats that have high demand and low supply. But no one has dissected LinkedIn as far as we did, which is what lets us run a study like this.
+
+I want people to understand how social media became a connective tissue and a layer in cooperation problems. \citet{dafoe2020open} separate games where what helps me hurts you, like chess, games where we want the same outcome, and the mixed-motive cases in between, like a buyer and a seller who both want a deal but disagree on price. Imagine AI is a multiplayer harness, and so is Workshop, the tool I use to run my own agents: in both, agents and humans have to align their interests. Waymo solving traffic is the same kind of problem.
+
+This paper is also a rerun. \citet{sackett2021revisiting} revisited the validity estimates in their own field, acknowledged that they had used the same flawed methods in their own research, and found the estimates were too high. In October 2026 our team published a report on four habits of B2B companies that win on LinkedIn \citep{yang2026habits}: images over plain text, personal stories over industry takes, lots of people at the company posting, and posting 2 to 3 times a week. I re-test the same four here. Table~\ref{tab:summary} has the short version.
 
 \begin{table}[H]
 \centering\small
@@ -52,7 +60,7 @@ Post 2--3 times a week & sweet spot & per post: 0.83$\times$ [0.81, 0.84] at 3 p
 
 \section{What was wrong with the October report}\label{sec:wrong}
 
-\paragraph{Reactions were counted too early.} In the October data the median post was read about three days after it went up. Posts keep getting reactions for weeks, and some get re-engagement months later, though it drops off \citep{szabo2010predicting}. A count read 0--2 days after posting is on average 78\% of the count four months later, and by 30--59 days it is 96\% (Table~\ref{tab:age}). So I keep only posts read 14 or more days after posting: 242,894 kept and 136,462 dropped.
+\paragraph{Reactions were counted too early.} When we scraped a post, the median count was taken about 3 days after posting, which is the big problem. Posts can keep getting reactions for weeks or months, and even months later people's posts still get re-engagement, though it starts to drop off \citep{szabo2010predicting}. I would say most engagement is done within the first month, and the data supports it: a count read 0--2 days after posting is about 78\% of the count four months later, 91\% at 14--29 days and 96\% at 30--59 days (Table~\ref{tab:age}). So I kept only posts read 14 or more days after posting, 242,894 kept and 136,462 dropped.
 
 \begin{table}[H]
 \centering\small
@@ -73,35 +81,33 @@ Count read this long after posting & Share of the 4+ month count & 95\% interval
 \label{tab:age}
 \end{table}
 
-\paragraph{No intervals.} The October medians had no error bars. Every main number here has a 95\% interval, with errors clustered by author, or by company for the company-level test \citep{cameron2015practitioner}.
+\paragraph{No intervals.} There were no intervals in the previous report, so the medians had no error bars, which is a major problem. This time every main number has a 95\% interval, with errors clustered by author, or by company for the company-level test \citep{cameron2015practitioner}.
 
-\paragraph{Comparing different accounts.} Accounts have different follower counts and different audiences, so comparing one account with another mostly picks up those differences. A companion study from our group \citep{lee2026distribution} found that each person's reactions follow their own curve, so here each person is compared only with their own posts, using author fixed effects \citep{guimaraes2010simple}. The team-breadth test is about companies and can't do this, so it controls for page followers, how many people we track and industry instead.
+\paragraph{Comparing different accounts.} I think account-level differences are important. Different accounts have different follower counts and different audiences. The YC paper \citep{lee2026distribution} showed each person's reactions follow their own curve, so we don't compare people against each other, because when you compare different accounts you pick up account-level differences. Each person is compared only with their own posts, using author fixed effects \citep{guimaraes2010simple}. The team-breadth test is about companies and can't do this, so it controls for page followers, how many people we track and industry instead.
 
 \section{What held up and what didn't}\label{sec:results}
 
-\paragraph{Images and personal stories.} Both still hold, and both are smaller. A single image gets 1.71$\times$ [1.67, 1.74] the reactions of the same author's text-only posts, down from about 2$\times$, and carousels get 2.62$\times$. Personal stories get 1.99$\times$ [1.93, 2.05] the reactions of the same author's industry takes, down from about 2.4$\times$. The numbers look about the same in both halves of the split sample and with errors clustered by company (Table~\ref{tab:within}). Topic labels come from a language-model classifier and are not perfect (Appendix~\ref{app:method}).
+\paragraph{Images and personal stories.} We put more data in this report, and we found that some claims, such as images doing much better, still hold. Images still do much better, but it went down from about 2$\times$ to 1.71$\times$ [1.67, 1.74] against the same author's text-only posts, and carousels get 2.62$\times$. Same for specific categories of content, such as personal stories, down from about 2.4$\times$ to 1.99$\times$ [1.93, 2.05] against the same author's industry takes. Topic labels come from a language-model classifier and are not perfect (Appendix~\ref{app:method}).
 
-\paragraph{Lots of people posting.} The October report said companies where lots of people post get about 7$\times$ the reactions. Companies with four or more regular posters do get 3.9$\times$ [3.1, 4.9] the weekly reactions of companies with zero or one, after controlling for page followers and how many people we track. But bigger companies have more people who could post, and once I also control for how many people posted at all it drops to 2.0$\times$ [1.5, 2.6] (Table~\ref{tab:h1}). A lot of the original effect is just company size and coverage.
+\paragraph{Lots of people posting.} I think the claim that lots of people at companies post is very true. Companies with four or more regular posters get 3.9$\times$ [3.1, 4.9] the weekly reactions of companies with zero or one. However, a lot of it could just be that the company has a lot of employees, and it is 2.0$\times$ [1.5, 2.6] once we also control for how many people posted at all (Table~\ref{tab:h1}). I also thought there was a huge boost in people posting on the same day, since if a few of them post it can look like coordinated content. There isn't one: the same person's post on a day when 3 or more colleagues also posted gets 1.02$\times$ [0.99, 1.04] the reactions of their other posts.
 
-I also thought there was a big boost when colleagues post on the same day, since that can look like coordinated content. There isn't one. The same person's post on a day when 3 or more colleagues also posted gets 1.02$\times$ [0.99, 1.04] the reactions of their other posts.
-
-\paragraph{Posting 2--3 times a week.} There is no sweet spot at 2 to 3 posts a week. For the same person, a week with three posts gets 0.83$\times$ [0.81, 0.84] the reactions per post of a one-post week and 2.89$\times$ [2.83, 2.96] the weekly total. Reactions per post go down steadily as a person posts more in a week while the weekly total keeps going up, and nothing special happens at 2--3 (Figure~\ref{fig:cad}, Table~\ref{tab:h2}). Whether a few posts with a lot of reactions beat more posts with fewer depends on what a company wants, and this data can't settle it.
+\paragraph{Posting 2--3 times a week.} Posting 2 to 3 times a week, or however many times, does not make each post more popular. When you post less, your post may get more reactions. When you post more, all those reactions added together can be more than one or two posts with highly concentrated reactions. For the same person, a week with three posts gets 0.83$\times$ [0.81, 0.84] the reactions per post of a one-post week and 2.89$\times$ [2.83, 2.96] the weekly total, and nothing special happens at 2--3 posts (Figure~\ref{fig:cad}, Table~\ref{tab:h2}). Which one is better depends on what a company wants, and we're not able to figure that out from this data.
 
 \section{Limits}
 
-\paragraph{Coverage.} The benchmark doesn't see all of LinkedIn, and coverage inside a company is uneven. When I pulled every account executive at one company we work with, 37 AEs and 3 sales leads, only 2 of them had been tracked before and neither had ever been scraped, so that company's numbers were basically marketing plus one exec. Gaps like this mostly affect the team-breadth test.
+\paragraph{Coverage.} We don't have comprehensive data. We don't have lifetime data or overall LinkedIn data. I pulled every account executive at one of our customers off LinkedIn and ran them through the benchmark, 37 AEs and 3 sales leads. I realized we only had 2 of them tracked before and neither had ever been scraped, so our numbers for that company were basically marketing plus one exec.
 
-\paragraph{The algorithm changes.} LinkedIn changes how its feed ranks posts, sometimes every quarter and sometimes every few years. These results describe January 2025 to November 2026 and may not hold after that.
+\paragraph{The algorithm changes.} I also have to account for every time the LinkedIn algorithm changes. It could be every quarter, every few months or every few years. These results describe January 2025 to November 2026.
 
-\paragraph{Reactions are not results.} A reaction is a top-of-funnel signal, not a lead, a hire or revenue. Optimizing for reactions can drift away from what a company actually wants \citep{strathern1997improving}.
+\paragraph{Reactions are not results.} There's a difference between the reaction given and the actual result. Reactions are observational data that we see for general top-of-funnel information, not leads or revenue \citep{strathern1997improving}.
 
-\paragraph{Everything is observational.} Fixed effects remove stable differences between people but not choices that change week to week, like posting more when there is big news. Nothing was preregistered. The main safeguard is the split sample: companies were hashed into two halves before testing, and all four replication-half tests pass a Holm correction \citep{holm1979simple} with $p<10^{-11}$. At this sample size that says more about precision than about cause, so where I write that one thing ``gets'' more reactions than another, read it as an association.
+\paragraph{Observational.} Nothing here was an experiment, so we can't say what causes what. Companies were split into two halves before testing, and all four tests on the second half pass a Holm correction \citep{holm1979simple}.
 
 \section*{Conflict of interest}
-I co-founded Imagine AI, which runs the benchmark used here and sells a product that helps companies post on LinkedIn. The October report was more commercial, and this paper corrects it.
+I think our October report was more commercial. Even though I try to stay unbiased, I co-founded Imagine AI, which runs the benchmark and sells a product that helps companies post on LinkedIn.
 
 \section*{Use of AI tools}
-I used AI assistants to help write the analysis code, run checks and edit the text. I checked the numbers and claims myself and am responsible for them.
+I used AI assistants to help write the analysis code, run checks and fix grammar in my dictated text. I checked the numbers and claims myself and am responsible for them.
 
 \section*{Data, code and thanks}
 Data: Imagine AI benchmark (benchmark.useimagine.ai), read December 6, 2026. Code and results: \url{https://skyyang.net/research/b2b-habits/b2b-habits-code.zip}. Thanks to Neo Lee for the framework.
@@ -265,9 +271,29 @@ Person-weeks & 35,477 & 36,061 & 35,477 & 36,061 \\
 \end{table}
 
 \bibliographystyle{plainnat}
-\begin{thebibliography}{10}
-\bibitem[Berger and Milkman(2012)]{berger2012viral}
-J.~Berger and K.~L. Milkman. What makes online content viral? \emph{Journal of Marketing Research}, 49(2):192--205, 2012.
+\begin{thebibliography}{20}
+\bibitem[Adam et~al.(2026)]{adam2026gptzero}
+G.~A. Adam, A.~Cui, E.~Thomas, E.~Napier, N.~Shmatko, Y.~Gao, Z.~Chen, J.~Schnell, J.~J. Tian, A.~Dronavalli, E.~Tian, and D.~Lee. {GPTZero}: Robust detection of {LLM}-generated texts. arXiv:2602.13042, 2026.
+\bibitem[Critch(2021)]{critch2021multipolar}
+A.~Critch. What multipolar failure looks like, and robust agent-agnostic processes ({RAAPs}). AI Alignment Forum, 2021.
+\bibitem[Dafoe et~al.(2020)]{dafoe2020open}
+A.~Dafoe, E.~Hughes, Y.~Bachrach, T.~Collins, K.~R. McKee, J.~Z. Leibo, K.~Larson, and T.~Graepel. Open problems in cooperative {AI}. arXiv:2012.08630, 2020.
+\bibitem[Dunbar(1993)]{dunbar1993coevolution}
+R.~I.~M. Dunbar. Coevolution of neocortical size, group size and language in humans. \emph{Behavioral and Brain Sciences}, 16(4):681--694, 1993.
+\bibitem[Granovetter(1973)]{granovetter1973strength}
+M.~S. Granovetter. The strength of weak ties. \emph{American Journal of Sociology}, 78(6):1360--1380, 1973.
+\bibitem[Limpert et~al.(2001)]{limpert2001lognormal}
+E.~Limpert, W.~A. Stahel, and M.~Abbt. Log-normal distributions across the sciences: Keys and clues. \emph{BioScience}, 51(5):341--352, 2001.
+\bibitem[McPherson et~al.(2001)]{mcpherson2001birds}
+M.~McPherson, L.~Smith-Lovin, and J.~M. Cook. Birds of a feather: Homophily in social networks. \emph{Annual Review of Sociology}, 27:415--444, 2001.
+\bibitem[Metcalfe(2013)]{metcalfe2013}
+B.~Metcalfe. Metcalfe's law after 40 years of {Ethernet}. \emph{Computer}, 46(12):26--31, 2013.
+\bibitem[OpenClaw(2026)]{openclaw2026}
+OpenClaw. Agent runtime: workspace files ({AGENTS.md}, {SOUL.md}, {USER.md}). \url{https://docs.openclaw.ai/agent}, 2026.
+\bibitem[Sackett et~al.(2021)]{sackett2021revisiting}
+P.~R. Sackett, C.~Zhang, C.~M. Berry, and F.~Lievens. Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. \emph{Journal of Applied Psychology}, 107(11):2040--2068, 2022 (online 2021).
+\bibitem[Watts and Strogatz(1998)]{watts1998collective}
+D.~J. Watts and S.~H. Strogatz. Collective dynamics of `small-world' networks. \emph{Nature}, 393:440--442, 1998.
 \bibitem[Cameron and Miller(2015)]{cameron2015practitioner}
 A.~C. Cameron and D.~L. Miller. A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources}, 50(2):317--372, 2015.
 \bibitem[Guimar{\~a}es and Portugal(2010)]{guimaraes2010simple}
